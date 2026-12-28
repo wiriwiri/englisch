@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Baut die Seiten in public/ aus den Texten in inhalt/.  Aufruf: python3 build.py
+
+Textformat der Geschichten (inhalt/capybara-*.txt):
+  # Titel            cover bild           == Teil
+  [bild bild]        beginnt eine Seite, ---  trennt Seiten
+  {has to|he}        Lücke: richtige Form | Hinweis (he → has to)
+  @Text              Brief oder Zettel
+  == EXTRA           freiwillige Sätze, einer pro Zeile
+"""
+import hashlib, html, json, re
+from pathlib import Path
+W = Path(__file__).parent; O = W / 'public'
+FORMEN = {'have to', 'has to', "don't have to", "doesn't have to"}
+v = hashlib.sha1(b''.join((O / f).read_bytes() for f in ('app.css','konto.js','teile.js','geschichte.js','training.js','start.js'))).hexdigest()[:8]
+
+def seite(ordner, titel, beschr, koerper, skripte, daten=''):
+    t = '../' * (1 if ordner else 0)
+    s = f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(titel)}</title>
+<meta name="description" content="{html.escape(beschr)}">
+<link rel="stylesheet" href="{t}app.css?v={v}">
+</head><body>{koerper}
+{daten}{''.join(f'<script src="{t}{x}?v={v}"></script>' for x in skripte)}
+</body></html>
+'''
+    z = O / ordner / 'index.html'; z.parent.mkdir(parents=True, exist_ok=True); z.write_text(s, 'utf8')
+
+def js(x): return json.dumps(x, ensure_ascii=False).replace('</', '<\\/')
+LUECKE = re.compile(r'\{([^|}]*)\|([^}]*)\}')
+
+def lies(f):
+    g = {'id': 'c' + f.stem.split('-')[1], 'titel': '', 'cover': '', 'teile': [], 'extra': []}; extra = False
+    for z in f.read_text('utf8').splitlines():
+        z = z.strip()
+        if not z: continue
+        for w, _ in LUECKE.findall(z): assert w in FORMEN, (f.name, w)
+        if z.startswith('# '): g['titel'] = z[2:]
+        elif z.startswith('cover '): g['cover'] = z[6:]
+        elif z == '== EXTRA': extra = True
+        elif z.startswith('== '): g['teile'].append({'t': z[3:], 's': []})
+        elif z == '---': pass
+        elif extra:
+            m = LUECKE.search(z); g['extra'].append(['', z[:m.start()].strip(), z[m.end():].strip(), m[1], m[2]])
+        elif re.fullmatch(r'\[[\w ]*\]', z): g['teile'][-1]['s'].append({'b': z[1:-1].split(), 'p': []})
+        else: g['teile'][-1]['s'][-1]['p'].append(z)
+    for t in g['teile']:
+        for s in t['s']:
+            assert s['p'], (f.name, t['t'])
+            for b in s['b']: assert (O / 'img' / f'{b}.jpg').exists(), b
+    assert len(g['extra']) == 10
+    return g
+
+RAHMEN = '<main><div id="top"></div><div class="card"><div id="card"><div class="in"><h1>{}</h1><noscript><p>Please turn on JavaScript.</p></noscript></div></div>{}</div></main>'
+G = [lies(f) for f in sorted((W / 'inhalt').glob('capybara-*.txt'))]
+for g in G:
+    seite('capybara-' + g['id'][1:], g['titel'], f'“{g["titel"]}”: a funny English story with Xenia, Wiriwiri and Capybara. Practise have to and don’t have to.',
+          RAHMEN.format(g['titel'], '<div id="tray" hidden><p id="tip" aria-live="polite"></p><div id="act"></div></div>'),
+          ['konto.js', 'teile.js', 'geschichte.js'], f'<script>const G={js(g)};</script>\n')
+TR = [{'id': 't1', 'titel': 'have to / has to', 'cover': 'door', 'art': 0, 'pic': ['food','bag','bath','suitcase','shake','cuddle']},
+      {'id': 't2', 'titel': "don't have to / doesn't have to", 'cover': 'bath', 'art': 1, 'pic': ['box','out','islands','shake','door','cuddle']}]
+for t in TR:
+    n = t['id'][1:]; t['Q'] = json.loads((W / 'inhalt' / f'training-{n}.json').read_text('utf8')); assert len(t['Q']) == 50
+    seite('training-' + n, t['titel'], f'50 very easy sentences: {t["titel"]}.', RAHMEN.format(t['titel'], ''), ['konto.js', 'teile.js', 'training.js'], f'<script>const T={js(t)};</script>\n')
+
+def kachel(ziel, bild, titel, k, art=''):
+    b = '<span data-mond></span>' if bild == 'moon' else f'<img src="img/{bild}.jpg" width="1200" height="800" alt="">'
+    return f'<a class="tile" href="{ziel}/">{b}<div><h3>{titel}</h3><p data-p="{k}"></p></div></a>'
+start = f'''<main><div class="hero"><div><h1>Capybara English</h1><p id="wer" class="small" style="margin:0"></p></div><div class="sum"><span id="summe">0</span>points</div></div>
+<h2 class="sec">Stories</h2><div class="grid">{''.join(kachel('capybara-'+g['id'][1:], {'c3':'suitcase'}.get(g['id'], g['cover']) , f"{g['id'][1:]}. {g['titel']}", g['id']) for g in G)}</div>
+<h2 class="sec">Training</h2><div class="grid">{''.join(kachel('training-'+t['id'][1:], t['cover'], t['titel'].replace("'", '’'), t['id']) for t in TR)}</div>
+<h2 class="sec" hidden>Konto</h2><div class="card" style="margin-top:28px"><div class="in" id="konto" lang="de"></div></div>
+<footer lang="de"><a href="../">wiriwiri.at</a> · <a href="datenschutz/">Was wird gespeichert?</a></footer></main>
+<script>document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('[data-mond]').forEach(e=>e.outerHTML=MOND))</script>'''
+seite('', 'Capybara English', 'Funny English stories and easy training with Xenia, Wiriwiri and Capybara.', start, ['konto.js', 'teile.js', 'start.js'])
+daten = '''<main lang="de"><div id="top"><a class="btn" href="../">Home</a></div><div class="card"><div class="in"><h1>Was wird gespeichert?</h1>
+<h2 class="again">Ohne Namen</h2><p>Deine Punkte und wo du gerade liest, stehen nur auf deinem Gerät. Wir bekommen davon nichts.</p>
+<h2 class="again">Mit einem Fantasienamen</h2><p>Dann speichern wir auf unserem Server in dieser Reihenfolge:</p>
+<ul class="plain"><li>den Fantasienamen, den die Seite dir gibt</li><li>dein Passwort, aber nur verschlüsselt: Auch wir können es nicht lesen</li><li>deine Punkte, deine Antworten in den Übungen und wo du gerade liest</li><li>den Tag, an dem du zuletzt da warst</li></ul>
+<p style="margin-top:14px">Wir fragen nicht nach deinem echten Namen, deinem Alter, deiner Schule oder einer E-Mail-Adresse. Es gibt keine Werbung, und niemand beobachtet, was du sonst im Internet machst.</p>
+<h2 class="again">Löschen</h2><p>Du kannst alles jederzeit selbst löschen: anmelden und unten auf der Startseite auf „Name und Punkte löschen“ tippen. Wenn du zwölf Monate nicht da warst, löschen wir es von selbst. In Sicherungskopien verschwindet es spätestens acht Tage danach.</p>
+<h2 class="again">Passwort vergessen?</h2><p>Weil wir nicht wissen, wer du bist, können wir dir kein neues schicken. Schreib dir dein Passwort deshalb gut auf.</p>
+<h2 class="again">Für Eltern</h2><p>Wie bei jeder Webseite entstehen am Server beim Aufruf der Seiten technische Protokolle mit der IP-Adresse. Sie dienen nur dem sicheren Betrieb. Schriften und Bilder kommen von unserem eigenen Server. Bitte achten Sie darauf, dass Ihr Kind nur den vorgegebenen Fantasienamen verwendet.</p></div></div></main>'''.replace(' in dieser Reihenfolge', '')
+seite('datenschutz', 'Was wird gespeichert?', 'Was die Seite Capybara English speichert.', daten, [])
+print('gebaut:', [(g['titel'], sum(len(t['s']) for t in g['teile']), sum(len(LUECKE.findall(p)) for t in g['teile'] for s in t['s'] for p in s['p'])) for g in G], v)
