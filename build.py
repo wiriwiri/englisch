@@ -6,7 +6,10 @@ Textformat der Geschichten (inhalt/capybara-*.txt):
   [bild bild]        beginnt eine Seite, ---  trennt Seiten
   {has to|he}        Lücke: richtige Form | Hinweis (he → has to)
   @Text              Brief oder Zettel
-  == EXTRA           freiwillige Sätze, einer pro Zeile
+  {must not|×don't have to}  Lücke: richtige Form | × falsche Form (für alles außer have/has)
+  erklaerung         bei Fehlern erscheint eine kurze deutsche Erklärung
+  == EXTRA           10 freiwillige Sätze, einer pro Zeile
+  == EXTRA Titel     dasselbe als eigene Übung, mehrere pro Geschichte möglich
 """
 import hashlib, html, json, re
 from pathlib import Path
@@ -32,14 +35,17 @@ def js(x): return json.dumps(x, ensure_ascii=False).replace('</', '<\\/')
 LUECKE = re.compile(r'\{([^|}]*)\|([^}]*)\}')
 
 def lies(f):
-    g = {'id': 'c' + f.stem.split('-')[1], 'titel': '', 'cover': '', 'teile': [], 'extra': []}; extra = False
+    g = {'id': 'c' + f.stem.split('-')[1], 'titel': '', 'cover': '', 'teile': [], 'extra': [], 'ueb': []}; extra = False
     for z in f.read_text('utf8').splitlines():
         z = z.strip()
         if not z: continue
-        for w, _ in LUECKE.findall(z): assert w in FORMEN, (f.name, w)
+        for w, x in LUECKE.findall(z): assert x[1:] and x[1:] != w if x[0] == '×' else w in FORMEN, (f.name, w)
         if z.startswith('# '): g['titel'] = z[2:]
         elif z.startswith('cover '): g['cover'] = z[6:]
-        elif z == '== EXTRA': extra = True
+        elif z == 'erklaerung': g['erkl'] = 1
+        elif z.startswith('== EXTRA'):
+            extra = True
+            if z[9:]: g['ueb'].append(z[9:])
         elif z.startswith('== '): g['teile'].append({'t': z[3:], 's': []})
         elif z == '---': pass
         elif extra:
@@ -50,7 +56,7 @@ def lies(f):
         for s in t['s']:
             assert s['p'], (f.name, t['t'])
             for b in s['b']: assert (O / 'img' / f'{b}.jpg').exists(), b
-    assert len(g['extra']) == 10
+    assert len(g['extra']) == 10 * max(1, len(g['ueb']))
     return g
 
 RAHMEN = '<main><div id="top"></div><div class="card"><div id="card"><div class="in"><h1>{}</h1><noscript><p>Please turn on JavaScript.</p></noscript></div></div>{}</div></main>'

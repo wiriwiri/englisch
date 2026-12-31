@@ -41,6 +41,7 @@ main{max-width:820px;margin:0 auto;padding:14px 16px 40px}
 .s i.ok{background:var(--okbg);color:var(--ok)}.s i.no{background:var(--badbg);color:var(--bad)}
 .s b{flex:none}.s b.ok{color:var(--ok)}.s b.no{color:var(--bad)}
 @media(max-width:480px){.s div{flex:1 1 100%}.s div button{flex:1;padding:6px 4px;font-size:17px}}
+.s .erkl{flex:1 1 100%;font-style:normal;font-size:17px;background:var(--badbg);border-radius:10px;padding:6px 12px}
 .again{margin:22px 0 4px!important}
 .big{font-family:"Baloo 2",Nunito,sans-serif;font-size:44px;line-height:1.1;margin:0 0 6px}
 ul.plain{list-style:none;margin:10px 0 0;padding:0}ul.plain li{padding:7px 0;border-top:1px solid var(--line)}ul.plain b{color:var(--ok)}

@@ -30,6 +30,7 @@ const Konto=(()=>{
     get server(){return da},get name(){return L.konto&&L.konto.name},
     get summe(){return Object.values(L.daten.punkte).reduce((a,b)=>a+b,0)},
     punkte(k,n){if(n>0&&!(L.daten.punkte[k]>=n)){L.daten.punkte[k]=n;bald()}},
+    hat:k=>L.daten.punkte[k]||0,
     zaehle:vorn=>Object.entries(L.daten.punkte).reduce((a,[k,v])=>k.startsWith(vorn)?a+v:a,0),
     lies(s){const o=L.daten.seiten[s];return o?JSON.parse(JSON.stringify(o)):null},
     schreib(s,o){L.daten.seiten[s]={...JSON.parse(JSON.stringify(o)),t:Date.now()};bald()},
