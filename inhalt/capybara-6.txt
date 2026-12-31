@@ -1,0 +1,153 @@
+# Ten Thousand Balls
+cover pit
+erklaerung
+== No dogs
+[]
+Xenia is on holiday. The hotel is big and beautiful. There are so {many|×much} rooms and so {many|×much} towels! There is a sign at the door.
+@No dogs!
+“I'm not a dog,” says Capybara.
+“Good,” says the woman at the desk. “Then you {don't have to|you} stay outside.”
+---
+[trunk]
+Wiriwiri is there, too. He is asleep in the suitcase. He {doesn't have to|he} see the room. He knows what a bed is.
+---
+[]
+At breakfast, Xenia meets a girl. Her name is Nora. She has jam on her nose and two different socks.
+Xenia looks at Nora's socks. Nora looks at Xenia's socks.
+“Hi,” they say.
+== The party
+[]
+In the afternoon, there is a party for very little children. The birthday boy is two. There is so {much|×many} noise! There isn't {much|×many} cake on the table, because most of it is in his hair.
+“Can we help?” asks Nora.
+“Oh yes!” says the woman from the hotel. She looks very tired. “The party is over at four. Then you {can tidy|×can to tidy} the ball pit.”
+---
+[]
+A ball pit is like a pool. But there is no water in it. There are balls.
+“How {many|×much} balls are there?” asks Xenia.
+“Ten thousand.”
+It is quiet for one second.
+“Wait. What?”
+== Red, blue, yellow
+[]
+The balls are everywhere. They are under the chairs. They are in the plants. One is in a shoe.
+“How {much|×many} time do we have?” asks Nora.
+“One hour,” says Xenia. “We {must be|×must to be} quick!”
+They work and talk, and they talk and work. Red balls here, blue balls there, yellow balls in the corner. Xenia tells Nora about slime. Nora tells Xenia about her hamster. He is called Mister Potato.
+---
+[pool]
+“I {must help|×must to help}, too,” says Capybara. He gets into the ball pit and lies down.
+He is very big. There isn't {much|×many} room now. Plop, plop, plop. Five hundred balls roll out on the other side.
+“You {don't have to|you} help,” says Xenia quickly. “Really.”
+== The storm
+[]
+It is five to five. The ball pit is full. It is perfect. Xenia and Nora are very proud.
+Then the door opens. There are children. There are so {many|×much} children!
+“BALLS!” they shout.
+---
+[storm]
+They jump in. They throw the red balls. They kick the blue balls. The yellow balls fly in all directions. One ball lands in a man's soup. He looks at it. He eats around it.
+---
+[]
+“Stop!” shouts Xenia. “You {must not|×don't have to} throw the balls! You {must not|×don't have to} kick them! We {can't start|×can't started} again!”
+The children stop. They look at her. Then they laugh, and they throw even more.
+== The volcano
+[]
+Xenia feels the volcano in her tummy. It is hot. It is very, very big.
+“I {can't look|×can't looked} at this,” says Nora quietly. Her eyes are wet. “So {much|×many} work! And now it's all gone.”
+Xenia looks at Nora. She wants to shout. She wants to shout so {many|×much} things.
+---
+[]
+“Capybara,” she says, “I {must shout|×must to shout} now.”
+“You {can shout|×can to shout},” says Capybara. “But they like it. It's better than the balls.”
+That is true. The children are waiting. They want more volcano.
+“Then what do I {have to|I} do?”
+---
+[]
+Capybara thinks. It takes a long time. A green ball hits him on the head. He {doesn't have to|he} move. He just opens his mouth.
+---
+[point]
+The next ball flies in.
+“One point,” says Capybara.
+== Feed the Capybara
+[]
+It is very quiet. A little girl with a crown picks up a ball. She throws it. It hits his ear.
+“No point,” says Capybara. “You {must come|×must to come} closer.”
+Now everybody wants to play!
+“There are rules!” shouts Xenia. “You {must not|×don't have to} throw at his eyes! You {must not|×don't have to} push! And when his mouth is full, he {has to|he} go to the ball pit!”
+---
+[]
+Capybara catches ten balls. He walks to the ball pit, very slowly. He opens his mouth. Plop, plop, plop. Then he comes back.
+“How {many|×much} points do I have?” asks the girl with the crown.
+“Seven!” says Nora. She is laughing. “And how {much|×many} fun is it?”
+“A hundred!” shouts the girl.
+---
+[]
+The children run and look for balls. They look under the chairs. They look in the plants. The man brings the ball from his soup.
+“Do they know that they are tidying up?” whispers Nora.
+“No,” whispers Xenia. “We {must not tell|×must not to tell} them.”
+== The last ball
+[]
+At six o'clock, the children are gone. The ball pit is full.
+“Nine thousand nine hundred and ninety-nine,” says Capybara.
+“You {can't know|×can't knew} that!” says Xenia.
+“I {have to|I} know it,” says Capybara. “My mouth knows every ball.”
+So one ball is missing. They look everywhere. Then Nora opens the suitcase.
+---
+[egg]
+Wiriwiri is sitting on the towels with a white ball. He is very careful. The ball is very warm.
+“Brrrp,” he whispers.
+“What does he say?” asks Nora.
+“He says we {must be|×must to be} quiet,” says Xenia. “He says it's an egg.”
+They look at the ball. They look at Wiriwiri.
+“He {doesn't have to|he} give it back today,” says Nora.
+---
+[]
+Then they sit down in the ball pit, next to each other. They are very tired.
+“You are really loud,” says Nora.
+“I know,” says Xenia.
+“I like it,” says Nora. She takes off one sock and gives it to Xenia. Xenia takes off one sock, too, and gives it to Nora.
+Now they both have two different socks. But they are the same.
+== EXTRA much / many
+There are so {many|×much} balls!
+We don't have {much|×many} time.
+Capybara doesn't make {much|×many} noise.
+There aren't {many|×much} children in the pool.
+There isn't {much|×many} cake on the table.
+Nora doesn't have {many|×much} socks.
+Xenia has so {many|×much} ideas.
+I don't drink {much|×many} milk.
+There isn't {much|×many} water in the bath.
+Wiriwiri doesn't say {many|×much} words.
+== EXTRA How much? / How many?
+How {many|×much} balls are in the box?
+How {much|×many} time do we have?
+How {many|×much} points do you have?
+How {much|×many} soup is there?
+How {many|×much} towels do you need?
+How {much|×many} money do you have?
+How {many|×much} children are at the party?
+How {much|×many} juice do you want?
+How {many|×much} feet does a koala have?
+How {many|×much} carrots does Capybara eat?
+== EXTRA must not / don't have to
+That's a man's soup! You {must not|×don't have to} throw balls in it.
+It's a holiday. We {don't have to|×must not} do homework.
+His eyes! You {must not|×don't have to} throw at his eyes.
+There are enough balls. You {don't have to|×must not} buy more.
+The floor is wet. You {must not|×don't have to} run here.
+Breakfast is at ten. Nora {doesn't have to|×must not} get up early.
+Shhh! It's an egg. You {must not|×don't have to} wake it up.
+The room is tidy. We {don't have to|×must not} tidy it again.
+Hamsters are very small. You {must not|×don't have to} sit on them.
+The bath is free. Capybara {doesn't have to|×must not} pay.
+== EXTRA must / can / can't
+We {must be|×must to be} quick.
+I {can't find|×can't found} the last ball.
+You {can tidy|×can to tidy} the room now.
+Xenia {can't sleep|×can't slept} tonight.
+You {must come|×must to come} closer.
+Nora {can throw|×can to throw} very well.
+They {can't see|×can't saw} Wiriwiri.
+He {must open|×must to open} his mouth.
+We {can't tell|×can't told} the children.
+You {must stop|×must to stop} now!
