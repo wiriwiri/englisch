@@ -1,5 +1,5 @@
 # Kithmini’s Day Off
-cover food
+cover sponge
 erklaerung
 == The note
 []
@@ -29,7 +29,7 @@ Two seconds later, he is asleep.
 “Does he {have to|does he} sleep so much?” asks Capybara.
 “He's a koala,” says Xenia. “He {has to|he}.”
 == Dust
-[]
+[dust]
 “I {have to|I} dust the shelf,” says Capybara. He thinks for a long time. Then he goes away.
 After ten minutes, he is standing at the shelf with a bag. He puts something grey on the books.
 “What is that?” asks Xenia.
@@ -57,6 +57,8 @@ Then it stops. The shirts are pink. The towels are pink. Only the sock is still 
 []
 They hang everything up in the garden. One shirt, two shirts, one towel, one grey towel …
 “We don't have a grey towel,” says Capybara.
+---
+[line]
 The grey towel has ears. It is asleep.
 == The floor
 []
@@ -66,7 +68,7 @@ Capybara stops chewing.
 “You {must not|×don't have to} eat sponges!”
 “I know that now,” says Capybara.
 ---
-[islands]
+[foam]
 “Then we {have to|we} use soap.” Xenia takes some soap. She takes some more soap. She takes all the soap.
 Soon there is a white mountain in the kitchen. The chairs are gone. The table is gone.
 “Capybara? I {can't see|×can't saw} you!”
@@ -90,6 +92,8 @@ One paw. One heart. “Brrrp!”
 []
 Xenia and Capybara go into the garden and get the pink shirts. When they come back, there is a strange noise.
 Plop. Plop. Plop.
+---
+[rice]
 The rice is on the cooker. The rice is on the floor. The rice is on its way to the door.
 “The rice {must stay|×must to stay} in the pot!” shouts Xenia.
 “It {doesn't have to|it} listen to you,” says Capybara. “It's rice.”
@@ -132,7 +136,7 @@ In the morning, the floor is clean. The rice is gone. The soap is gone.
 They look at Capybara.
 “I {can't clean|×can't cleaned},” he says. “You know that.”
 ---
-[cuddle]
+[promise]
 Wiriwiri is lying next to the broom. He is asleep. He has soap on his ears, and one paw is on his heart.
 “He {has to|he} sleep now,” says Kithmini quietly. She puts a blanket on him. The blanket is pink. “And we {must be|×must to be} quiet.”
 == EXTRA have to / has to
