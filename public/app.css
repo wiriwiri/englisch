@@ -65,3 +65,7 @@ footer{margin-top:28px;font-size:16px}
 .stufe{border-radius:10px;padding:3px 12px;font-weight:800}.gut{background:var(--okbg);color:var(--ok)}.mittel{background:var(--gap)}.schwach{background:var(--badbg);color:var(--bad)}
 .fehl{border-top:1px solid var(--line);padding:12px 0}.fehl p{margin:0 0 3px}.fehl .no{color:var(--bad)}.fehl .ok{color:var(--ok);font-weight:800}
 .tipp{font-size:24px;line-height:2}.tipp input{display:inline-block;width:7.5em;min-height:46px;margin:0 5px;padding:2px 10px;font-weight:800;background:var(--gap)}.tipp input.lang{width:9.5em}
+.zeile{border-top:1px solid var(--line);padding:14px 0}.zeile p{margin:0}.zeile .tipp{font-size:21px}.zeile .fest{line-height:1.6}.zeile .ok,.zeile b.ok{color:var(--ok);font-weight:800}.zeile .no,.zeile b.no{color:var(--bad);font-weight:800}.zeile b.no{color:var(--ok)}
+.zeile .erkl{font-size:17px;background:var(--badbg);border-radius:10px;padding:6px 12px;margin-top:4px}
+.pruef{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}.pruef button{min-width:110px;background:var(--sun);border-color:var(--sun);color:#2b2300}
+.woerter{display:flex;flex-wrap:wrap;gap:8px}.woerter span{background:var(--gap);border-radius:10px;padding:4px 14px}

@@ -18,7 +18,7 @@ import hashlib, html, json, re
 from pathlib import Path
 W = Path(__file__).parent; O = W / 'public'
 FORMEN = {'have to', 'has to', "don't have to", "doesn't have to"}
-v = hashlib.sha1(b''.join((O / f).read_bytes() for f in ('app.css','konto.js','teile.js','geschichte.js','training.js','test.js','test2.js','start.js'))).hexdigest()[:8]
+v = hashlib.sha1(b''.join((O / f).read_bytes() for f in ('app.css','konto.js','teile.js','geschichte.js','training.js','test.js','test2.js','test3.js','start.js'))).hexdigest()[:8]
 
 def seite(ordner, titel, beschr, koerper, skripte, daten=''):
     t = '../' * (1 if ordner else 0)
@@ -97,13 +97,19 @@ def test2():
     for z in (W / 'inhalt' / 'test-2.txt').read_text('utf8').splitlines():
         if not z or z.startswith('# '): continue
         x = [y.strip() for y in z.split('|')]
-        if z.startswith('== '): t['themen'].append({'t': x[0][3:], 'link': x[1]}); continue
+        if z.startswith('== '): 
+            n = [y['t'] for y in t['themen']]; th = x[0][3:]
+            if th not in n: t['themen'].append({'t': th, 'link': x[1]}); n.append(th)
+            nr = n.index(th); continue
         m = re.fullmatch(r'([^{}]*)\{([^{}]+)\}([^{}]*)', x[1]); assert m, z
-        t['Q'].append([len(t['themen']) - 1, x[0], m[1].strip(), m[3].strip(), m[2].split(';'), x[2] if len(x) > 2 else ''])
-    for i in range(len(t['themen'])): assert sum(q[0] == i for q in t['Q']) == 12, i
+        t['Q'].append([nr, x[0], m[1].strip(), m[3].strip(), m[2].split(';'), x[2] if len(x) > 2 else ''])
+    for i in range(len(t['themen'])): assert sum(q[0] == i for q in t['Q']) == 20, i
     return t
 TEST2 = test2()
 seite('test-2', TEST2['titel'], 'Linking words and must: 20 sentences, write the missing word.', RAHMEN.format(TEST2['titel'], ''), ['konto.js', 'teile.js', 'test2.js'], f'<script>const T={js(TEST2)};</script>\n')
+
+TEST3 = {**TEST2, 'titel': 'The big test', 'cover': 'neck'}
+seite('test-3', TEST3['titel'], 'Linking words and must: 50 sentences, ten on a page.', RAHMEN.format(TEST3['titel'], ''), ['konto.js', 'teile.js', 'test3.js'], f'<script>const T={js(TEST3)};</script>\n')
 
 def kachel(ziel, bild, titel, k, art=''):
     b = '<span data-mond></span>' if bild == 'moon' else f'<img src="img/{bild}.jpg" width="1200" height="800" alt="">'
@@ -111,7 +117,7 @@ def kachel(ziel, bild, titel, k, art=''):
 start = f'''<main><div class="hero"><div><h1>Capybara English</h1><p id="wer" class="small" style="margin:0"></p></div><div class="sum"><span id="summe">0</span>points</div></div>
 <h2 class="sec">Stories</h2><div class="grid">{''.join(kachel('capybara-'+g['id'][1:], {'c3':'suitcase'}.get(g['id'], g['cover']) , f"{g['id'][1:]}. {g['titel']}", g['id']) for g in G)}</div>
 <h2 class="sec">Training</h2><div class="grid">{''.join(kachel('training-'+t['id'][1:], t['cover'], t['titel'].replace("'", '’'), t['id']) for t in TR)}</div>
-<h2 class="sec">Test</h2><div class="grid">{kachel('test', TEST['cover'], 'How good are you?', 'test')}{kachel('test-2', TEST2['cover'], TEST2['titel'], 'test2')}</div>
+<h2 class="sec">Test</h2><div class="grid">{kachel('test', TEST['cover'], 'How good are you?', 'test')}{kachel('test-2', TEST2['cover'], TEST2['titel'], 'test2')}{kachel('test-3', TEST3['cover'], TEST3['titel'], 'test3')}</div>
 <h2 class="sec" hidden>Konto</h2><div class="card" style="margin-top:28px"><div class="in" id="konto" lang="de"></div></div>
 <footer lang="de"><a href="../">wiriwiri.at</a> · <a href="datenschutz/">Was wird gespeichert?</a></footer></main>
 <script>document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('[data-mond]').forEach(e=>e.outerHTML=MOND))</script>'''

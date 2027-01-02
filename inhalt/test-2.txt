@@ -1,4 +1,4 @@
-# Deutsch | Englisch mit {richtig;auch richtig} | Hilfe (nur bei must). 12 Sätze pro Thema.
+# Deutsch | Englisch mit {richtig;auch richtig} | Hilfe (nur bei must). 20 Sätze pro Thema, für test-2 und test-3.
 == because / so | training-4/
 Xenia ist müde, weil es spät ist. | Xenia is tired {because;since;as} it is late.
 Es ist spät, deshalb gehen wir nach Hause. | It is late, {so;that's why} we go home.
@@ -64,3 +64,49 @@ Xenia muss hier warten. | Xenia {must wait} here. | must, wait
 Ihr dürft hier nicht schreien. | You {must not shout;mustn't shout} here. | must, shout
 Capybara muss uns helfen. | Capybara {must help} us. | must, help
 Du darfst den Koala nicht wecken. | You {must not wake;mustn't wake} the koala. | must, wake
+# Ab hier neue Sätze (je 8 pro Thema). Immer unten anfügen, sonst verschieben sich gespeicherte Ergebnisse.
+== because / so | training-4/
+Xenia lacht, weil Wiriwiri einen Hut trägt. | Xenia is laughing {because;since;as} Wiriwiri is wearing a hat.
+Die Schnur ist alt, deshalb reißt sie. | The string is old, {so;that's why} it breaks.
+Wir gehen in die Küche, weil wir Hunger haben. | We go to the kitchen {because;since;as} we are hungry.
+Es schneit, deshalb fährt der Bus nicht. | It is snowing, {so;that's why} the bus doesn't come.
+Ich brauche eine Brille, weil ich nicht gut sehe. | I need glasses {because;since;as} I can't see well.
+Das Zimmer ist klein, deshalb passt Capybara nicht hinein. | The room is small, {so;that's why} Capybara doesn't fit in.
+Greta freut sich, weil sie ein Geschenk bekommt. | Greta is happy {because;since;as} she gets a present.
+Die Suppe ist zu heiß, deshalb warten wir. | The soup is too hot, {so;that's why} we wait.
+== but / or / and / if | training-4/
+Das Buch ist alt, aber es ist sehr lustig. | The book is old, {but} it is very funny.
+Gehen wir ins Kino oder bleiben wir zu Hause? | Do we go to the cinema, {or} do we stay at home?
+Xenia sucht oben und Capybara sucht unten. | Xenia looks upstairs {and} Capybara looks downstairs.
+Die Perlen rollen weg, falls du die Schnur loslässt. | The beads roll away {if} you let go of the string.
+Ich will schlafen, aber der Koala schnarcht. | I want to sleep, {but} the koala is snoring.
+Sei leise, oder der Koala wacht auf! | Be quiet, {or} the koala wakes up!
+Falls du Hunger hast, kannst du meinen Apfel essen. | {If} you are hungry, you can eat my apple.
+Mein Vater kocht und meine Mutter liest. | My father cooks {and} my mother reads.
+== while / until / when | training-4/
+Xenia schreibt, während Capybara in der Badewanne sitzt. | Xenia writes {while;when;as} Capybara sits in the bath.
+Sie ziehen an der Kette, bis sie reißt. | They pull the necklace {until;till;til} it breaks.
+Mein Hund freut sich immer, wenn ich nach Hause komme. | My dog is always happy {when;if;whenever} I come home.
+Wir lernen, bis es dunkel ist. | We study {until;till;til} it is dark.
+Mein Bruder schläft, während ich frühstücke. | My brother sleeps {while;when;as} I have breakfast.
+Capybara macht immer die Augen zu, wenn er nachdenkt. | Capybara always closes his eyes {when;if;whenever} he thinks.
+Warte, bis die Ampel grün ist! | Wait {until;till;til} the light is green!
+Ich halte die Tasche, während du die Tür öffnest. | I hold the bag {while;when;as} you open the door.
+== before / after that / suddenly … | training-4/
+Putz dir die Zähne, bevor du ins Bett gehst. | Brush your teeth {before} you go to bed.
+Zuerst suchen wir im Zimmer. Dann suchen wir in der Küche. | {First;At first;First of all;Firstly}, we look in the room. Then we look in the kitchen.
+Zuerst wasche ich den Apfel. Danach esse ich ihn. | First, I wash the apple. {After that;Then;Afterwards}, I eat it.
+Wir sitzen im Garten. Plötzlich beginnt es zu regnen. | We are sitting in the garden. {Suddenly;All of a sudden}, it starts to rain.
+Ich rufe dich an, nachdem ich gegessen habe. | I phone you {after} I eat.
+Lies den Text, bevor du die Fragen beantwortest. | Read the text {before} you answer the questions.
+Zuerst mache ich die Hausübung. Danach treffe ich Nora. | First, I do my homework. {After that;Then;Afterwards}, I meet Nora.
+Es ist ganz still. Plötzlich sagt der Koffer „Brrrp“. | It is very quiet. {Suddenly;All of a sudden}, the suitcase says “Brrrp”.
+== must / must not | training-3/
+Du musst das Fenster schließen. | You {must close} the window. | must, close
+Du darfst die Butter nicht berühren. | You {must not touch;mustn't touch} the butter. | must, touch
+Er muss seine Socke finden. | He {must find} his sock. | must, find
+Wir dürfen nicht zu spät kommen. | We {must not be;mustn't be} late. | must, be
+Sie müssen leise sein. | They {must be} quiet. | must, be
+Xenia darf die Kette nicht verlieren. | Xenia {must not lose;mustn't lose} the necklace. | must, lose
+Ich muss meine Zähne putzen. | I {must brush} my teeth. | must, brush
+Ihr dürft nicht mit dem Essen spielen. | You {must not play;mustn't play} with your food. | must, play

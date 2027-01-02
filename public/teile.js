@@ -42,3 +42,12 @@ let bildAlt=null;
 const fuelle=(b,h)=>{const c=$('card'),neu=b.join(),alt=c.querySelector('.pics');if(!(alt&&neu&&neu===bildAlt))c.innerHTML=bilder(b,'../')+'<div class="in"></div>';bildAlt=neu;const i=document.createElement('div');i.className='in';i.innerHTML=ty(h);c.querySelector('.in').replaceWith(i)};
 const vorladen=l=>addEventListener('load',()=>[...new Set(l)].filter(x=>BILD[x]).forEach(x=>{new Image().src=`../img/${x}.jpg`}));
 const pkt=n=>n+(n===1?' point':' points');
+/* Eingetipptes prüfen (test2.js, test3.js). q=[thema,deutsch,davor,danach,[richtige],hilfe] */
+const rein=s=>String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
+/* höchstens ein Tippfehler: Buchstabe zu viel, zu wenig, falsch oder zwei vertauscht */
+const fast=(a,b)=>{if(a===b)return true;if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;const x=a.slice(i),y=b.slice(i);
+  return x.slice(1)===y||x===y.slice(1)||x.slice(1)===y.slice(1)||x.length>1&&x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2)};
+/* 2 = richtig, 1 = richtig mit Tippfehler, 0 = falsch. Bei must zählt jede Form genau. */
+const wert=(q,s)=>{const e=rein(s),r=q[4].map(rein);if(!e)return 0;if(r.includes(e))return 2;if(q[5]||BW[e])return 0;return r.some(x=>x.length>4&&fast(e,x))?1:0};
+const grund=(q,s)=>{const r=q[4][0],e=rein(s);if(q[5])return/ to /.test(' '+e+' ')?'Nach must kommt kein „to“.':r.includes('not')?'must not = nicht dürfen. Danach kommt die Grundform.':'must = müssen. Danach kommt die Grundform ohne „to“.';
+  return(e==='also'?'also = auch. ':BW[e]?`${e} = ${BW[e]}. `:'')+`Hier passt: ${r.toLowerCase()} = ${BW[r.toLowerCase()]}`};
