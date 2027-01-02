@@ -58,3 +58,9 @@ input{display:block;width:100%;min-height:50px;border-radius:12px;border:2px sol
 .msg{font-weight:800;color:var(--bad);margin:10px 0 0}.msg:empty{display:none}
 footer{margin-top:28px;font-size:16px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.balken{height:10px;border-radius:5px;background:var(--line);margin-bottom:18px;overflow:clip}.balken i{display:block;height:100%;background:var(--sun)}
+.satz,.worte{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}.satz{min-height:120px;padding:10px 0;border-bottom:3px solid var(--line);margin-bottom:18px}.worte{margin-bottom:16px}
+.satz button,.worte button{padding:6px 15px;font-size:20px}.satz button{background:var(--gap)}.worte .leer{visibility:hidden}
+.themen li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.themen li>span:first-child{flex:1 1 170px;font-weight:800}.themen small{font-weight:400;font-size:16px;color:var(--soft)}.themen .btn{min-height:44px;font-size:16px;padding:7px 14px}
+.stufe{border-radius:10px;padding:3px 12px;font-weight:800}.gut{background:var(--okbg);color:var(--ok)}.mittel{background:var(--gap)}.schwach{background:var(--badbg);color:var(--bad)}
+.fehl{border-top:1px solid var(--line);padding:12px 0}.fehl p{margin:0 0 3px}.fehl .no{color:var(--bad)}.fehl .ok{color:var(--ok);font-weight:800}

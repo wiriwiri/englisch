@@ -36,5 +36,6 @@ function extra(){const n=S.x.ord.filter((q,i)=>S.x.ans['0-'+i]===E[q][3]).length
   if(voll){if(U.length){const u=S.x.u;b.append(u+1<U.length?knopf(ty(`Exercise ${u+2}: ${U[u+1]}`),()=>extraStart(u+1)):knopf('Exercises',()=>geh({ph:'ueb'})))}b.append(knopf('Again',()=>extraStart(S.x.u),U.length?'wide':undefined));const a=document.createElement('a');a.className='btn wide';a.href='../';a.textContent='Home';b.append(a)}}
 vorladen([G.cover,...G.teile.flatMap(t=>t.s.flatMap(x=>x.b))]);
 Konto.bereit.then(()=>{S={...frisch(),...(Konto.lies(G.id)||{})};if(!G.teile[S.p]||(S.ph==='lesen'&&!G.teile[S.p].s[S.i])||(S.ph==='extra'&&!S.x)||!['cover','lesen','ende','extra','ueb'].includes(S.ph))S={...S,ph:'cover',p:0,i:0,letzte:null};
-  document.querySelectorAll('noscript').forEach(n=>n.remove());zeig()});
+  document.querySelectorAll('noscript').forEach(n=>n.remove());
+  const h=/^#u(\d)$/.exec(location.hash);if(h&&U[h[1]-1]){history.replaceState(null,'',location.pathname);if(S.ph==='lesen')S.letzte=[S.ph,S.p,S.i];extraStart(h[1]-1)}else zeig()});
 }

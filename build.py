@@ -15,7 +15,7 @@ import hashlib, html, json, re
 from pathlib import Path
 W = Path(__file__).parent; O = W / 'public'
 FORMEN = {'have to', 'has to', "don't have to", "doesn't have to"}
-v = hashlib.sha1(b''.join((O / f).read_bytes() for f in ('app.css','konto.js','teile.js','geschichte.js','training.js','start.js'))).hexdigest()[:8]
+v = hashlib.sha1(b''.join((O / f).read_bytes() for f in ('app.css','konto.js','teile.js','geschichte.js','training.js','test.js','start.js'))).hexdigest()[:8]
 
 def seite(ordner, titel, beschr, koerper, skripte, daten=''):
     t = '../' * (1 if ordner else 0)
@@ -71,12 +71,27 @@ for t in TR:
     n = t['id'][1:]; t['Q'] = json.loads((W / 'inhalt' / f'training-{n}.json').read_text('utf8')); assert len(t['Q']) == 50
     seite('training-' + n, t['titel'], f'50 very easy sentences: {t["titel"]}.', RAHMEN.format(t['titel'], ''), ['konto.js', 'teile.js', 'training.js'], f'<script>const T={js(t)};</script>\n')
 
+def test():
+    t = {'cover': 'shake', 'themen': [], 'Q': []}
+    for z in (W / 'inhalt' / 'test.txt').read_text('utf8').splitlines():
+        if not z or z.startswith('# '): continue
+        x = [y.strip() for y in z.split('|')]
+        if z.startswith('== '): t['themen'].append({'t': x[0][3:], 'link': x[1]}); continue
+        w = x[1][:-1].split(); f = x[2].split()
+        assert x[1][-1] in '.?' and x[0][-1] == x[1][-1] and len(f) == 2 and f[0] not in w, z
+        t['Q'].append([len(t['themen']) - 1, x[0], w, x[1][-1], f])
+    for i in range(len(t['themen'])): assert sum(q[0] == i for q in t['Q']) == 20, i
+    return t
+TEST = test()
+seite('test', 'Test', 'How good is your English? 20 sentences to build.', RAHMEN.format('Test', ''), ['konto.js', 'teile.js', 'test.js'], f'<script>const T={js(TEST)};</script>\n')
+
 def kachel(ziel, bild, titel, k, art=''):
     b = '<span data-mond></span>' if bild == 'moon' else f'<img src="img/{bild}.jpg" width="1200" height="800" alt="">'
     return f'<a class="tile" href="{ziel}/">{b}<div><h3>{titel}</h3><p data-p="{k}"></p></div></a>'
 start = f'''<main><div class="hero"><div><h1>Capybara English</h1><p id="wer" class="small" style="margin:0"></p></div><div class="sum"><span id="summe">0</span>points</div></div>
 <h2 class="sec">Stories</h2><div class="grid">{''.join(kachel('capybara-'+g['id'][1:], {'c3':'suitcase'}.get(g['id'], g['cover']) , f"{g['id'][1:]}. {g['titel']}", g['id']) for g in G)}</div>
 <h2 class="sec">Training</h2><div class="grid">{''.join(kachel('training-'+t['id'][1:], t['cover'], t['titel'].replace("'", '’'), t['id']) for t in TR)}</div>
+<h2 class="sec">Test</h2><div class="grid">{kachel('test', TEST['cover'], 'How good are you?', 'test')}</div>
 <h2 class="sec" hidden>Konto</h2><div class="card" style="margin-top:28px"><div class="in" id="konto" lang="de"></div></div>
 <footer lang="de"><a href="../">wiriwiri.at</a> · <a href="datenschutz/">Was wird gespeichert?</a></footer></main>
 <script>document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('[data-mond]').forEach(e=>e.outerHTML=MOND))</script>'''
