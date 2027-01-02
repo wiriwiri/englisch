@@ -9,6 +9,8 @@ Textformat der Geschichten (inhalt/capybara-*.txt):
   {must not|×don't have to}  Lücke: richtige Form | × falsche Form (für alles außer have/has)
   {because|+}        Lücke für ein Bindewort; zur Auswahl steht die Zeile „woerter“ der Seite
   woerter because, so, but   Bindewörter zur Auswahl, steht in der Seite nach [bild]
+  {went|?go}         Verb zum Eintippen: richtige Form | Grundform (Formen stehen in teile.js, VERB)
+  aufwaermen go-went, …  Paare zum Antippen vor Teil 1
   {because|~so}      Bindewort in den Übungen: richtiges | falsches Wort
   erklaerung         bei Fehlern erscheint eine kurze deutsche Erklärung
   == EXTRA           10 freiwillige Sätze, einer pro Zeile
@@ -42,10 +44,11 @@ def lies(f):
     for z in f.read_text('utf8').splitlines():
         z = z.strip()
         if not z: continue
-        for w, x in LUECKE.findall(z): assert x == '+' or x[1:] and x[1:] != w if x[0] in '×~+' else w in FORMEN, (f.name, w)
+        for w, x in LUECKE.findall(z): assert x == '+' or x[1:] and x[1:] != w if x[0] in '×~+?' else w in FORMEN, (f.name, w)
         if z.startswith('# '): g['titel'] = z[2:]
         elif z.startswith('cover '): g['cover'] = z[6:]
         elif z.startswith('woerter '): g['teile'][-1]['s'][-1]['w'] = z[8:].split(', ')
+        elif z.startswith('aufwaermen '): g['warm'] = [y.split('-') for y in z[11:].split(', ')]
         elif z == 'erklaerung': g['erkl'] = 1
         elif z.startswith('== EXTRA'):
             extra = True
@@ -67,16 +70,17 @@ def lies(f):
 RAHMEN = '<main><div id="top"></div><div class="card"><div id="card"><div class="in"><h1>{}</h1><noscript><p>Please turn on JavaScript.</p></noscript></div></div>{}</div></main>'
 G = [lies(f) for f in sorted((W / 'inhalt').glob('capybara-*.txt'))]
 for g in G:
-    seite('capybara-' + g['id'][1:], g['titel'], f'“{g["titel"]}”: a funny English story with Xenia, Wiriwiri and Capybara. Practise {"linking words" if any("w" in s for t in g["teile"] for s in t["s"]) else "have to and don’t have to"}.',
+    seite('capybara-' + g['id'][1:], g['titel'], f'“{g["titel"]}”: a funny English story with Xenia, Wiriwiri and Capybara. Practise {"the past and linking words" if "warm" in g else "linking words" if any("w" in s for t in g["teile"] for s in t["s"]) else "have to and don’t have to"}.',
           RAHMEN.format(g['titel'], '<div id="tray" hidden><p id="tip" aria-live="polite"></p><div id="act"></div></div>'),
           ['konto.js', 'teile.js', 'geschichte.js'], f'<script>const G={js(g)};</script>\n')
 TR = [{'id': 't1', 'titel': 'have to / has to', 'cover': 'door', 'art': 0, 'pic': ['food','bag','bath','suitcase','shake','cuddle']},
       {'id': 't2', 'titel': "don't have to / doesn't have to", 'cover': 'bath', 'art': 1, 'pic': ['box','out','islands','shake','door','cuddle']},
       {'id': 't3', 'titel': 'must / must not', 'cover': 'foam', 'art': 2, 'erkl': 1, 'pic': ['dust','line','rice','point','pool','promise']},
-      {'id': 't4', 'titel': 'linking words', 'cover': 'string', 'art': 3, 'erkl': 1, 'pic': ['detective','lift','bigsock','sockbag','ride','hat']}]
+      {'id': 't4', 'titel': 'linking words', 'cover': 'string', 'art': 3, 'erkl': 1, 'pic': ['detective','lift','bigsock','sockbag','ride','hat']},
+      {'id': 't5', 'titel': 'yesterday: went, made, told …', 'cover': 'cuddle', 'art': 4, 'erkl': 1, 'tipp': 1, 'pic': ['plop','kitchen','beadbath','desk','mmpf','neck']}]
 for t in TR:
     n = t['id'][1:]; t['Q'] = json.loads((W / 'inhalt' / f'training-{n}.json').read_text('utf8')); assert len(t['Q']) == 50
-    seite('training-' + n, t['titel'], f'50 very easy sentences: {t["titel"]}.', RAHMEN.format(t['titel'], ''), ['konto.js', 'teile.js', 'training.js'], f'<script>const T={js(t)};</script>\n')
+    seite('training-' + n, t['titel'], f'50 easy sentences: {t["titel"]}.', RAHMEN.format(t['titel'], ''), ['konto.js', 'teile.js', 'training.js'], f'<script>const T={js(t)};</script>\n')
 
 def test():
     t = {'cover': 'shake', 'themen': [], 'Q': []}

@@ -16,10 +16,12 @@ function cover(){const an=S.blocks.length&&!S.fin,p=document.createElement('span
   b.querySelectorAll('[data-r]').forEach(k=>k.onclick=()=>an&&+k.dataset.r===S.r?weiter():los(+k.dataset.r));
   b.append(knopf(an?'Continue':S.solid?'Last check again':'Start',()=>an?weiter():los(S.open)));
   if(Object.keys(S.hist).length)b.append(knopf('My points',()=>{S.scr='punkte';zeig(1)},'wide'))}
-function runde(){zurueck(NAME(S.r));const b=karte([],bsp()+S.blocks.map((bl,n)=>(n?`<h2 class="again" id="b${n}">One more time</h2>`:'')+zeilen(bl,Q,S.ans,n,T.erkl)).join(''));
-  b.querySelectorAll('[data-k]').forEach(k=>k.onclick=()=>antwort(k.dataset.k,+k.dataset.j));
+function runde(){zurueck(NAME(S.r));const b=karte([],bsp()+S.blocks.map((bl,n)=>(n?`<h2 class="again" id="b${n}">One more time</h2>`:'')+(T.tipp?tippzeilen:zeilen)(bl,Q,S.ans,n,T.erkl)).join(''));
+  b.querySelectorAll('[data-k]').forEach(k=>k.onclick=()=>{const[x,y]=k.dataset.k.split('-'),q=Q[S.blocks[x][y]];antwort(k.dataset.k,wahl(q[3],q[4]||'')[+k.dataset.j])});
+  b.querySelectorAll('[data-f]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const w=rein(f.querySelector('input').value),k=f.dataset.f;if(!w)return;const alt={};b.querySelectorAll('[data-f]').forEach(x=>alt[x.dataset.f]=x.querySelector('input').value);antwort(k,w);
+    const neu=[...$('card').querySelectorAll('[data-f]')];neu.forEach(x=>x.querySelector('input').value=alt[x.dataset.f]||'');const nach=neu.find(x=>x.dataset.f.split('-')[0]===k.split('-')[0]&&+x.dataset.f.split('-')[1]>+k.split('-')[1]);if(nach)nach.querySelector('input').focus()});
   const n=S.blocks.length-1;if(S.blocks[n].every((_,i)=>S.ans[n+'-'+i]))b.append(knopf('Next',ende))}
-function antwort(k,j){const[b,i]=k.split('-').map(Number),n=S.blocks[b][i],w=wahl(Q[n][3],Q[n][4]||'')[j];if(S.ans[k])return;S.ans[k]=w;if(w!==Q[n][3])S.err[n]=(S.err[n]||0)+1;
+function antwort(k,w){const[b,i]=k.split('-').map(Number),n=S.blocks[b][i];if(S.ans[k])return;S.ans[k]=w;if(w!==Q[n][3])S.err[n]=(S.err[n]||0)+1;
   const bl=S.blocks[b];let neu=0;if(b===S.blocks.length-1&&bl.every((_,x)=>S.ans[b+'-'+x])){const f=bl.filter((q,x)=>S.ans[b+'-'+x]!==Q[q][3]);if(f.length){S.blocks.push(mix(f));neu=1}}
   merk();zeig();if(neu)$('b'+(b+1)).scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function ende(){const r=S.r,n=S.blocks[0].filter((q,i)=>S.ans['0-'+i]===Q[q][3]).length;(S.hist[r]=S.hist[r]||[]).push({d:heute(),n});S.hist[r]=S.hist[r].slice(-20);
