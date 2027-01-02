@@ -28,7 +28,7 @@ function fertig(){zurueck(pkt(Konto.summe));const r=S.r,n=S.hist[r].at(-1).n,ok=
   const b=karte(ok?[T.pic[r]]:[],`<h2>${ok?r<N?NAME(r)+' done!':`You did it! ${T.erkl?T.titel:paar(Q[0][3])[0]} is solid.`:'Almost!'}</h2><p class="big">${n} of 10</p>${ok?'':`<p>You need ${NEED(r)} of 10. One more round!</p>`}`);
   b.append(ok?r<N?knopf(NAME(r+1),()=>los(r+1)):knopf('Last check again',()=>los(N)):knopf('Again',()=>los(r)))}
 function punkte(){zurueck();const schwer=Object.keys(S.err).map(Number).filter(n=>Q[n]).sort((a,b)=>S.err[b]-S.err[a]);
-  karte([],`<h2>My points</h2><ul class="plain">${Object.keys(S.hist).map(r=>`<li>${NAME(+r)}: ${S.hist[r].map(h=>h.n+' of 10').join(', ')}</li>`).join('')}</ul>${schwer.length?`<h2 class="again">Difficult sentences</h2><ul class="plain">${schwer.map(n=>`<li>${Q[n][0]}${Q[n][1]} <b>${Q[n][3]}</b> ${Q[n][2]} (wrong: ${S.err[n]}×)</li>`).join('')}</ul>`:''}`)}
+  karte([],`<h2>My points</h2><ul class="plain">${Object.keys(S.hist).map(r=>`<li>${NAME(+r)}: ${S.hist[r].map(h=>h.n+' of 10').join(', ')}</li>`).join('')}</ul>${schwer.length?`<h2 class="again">Difficult sentences</h2><ul class="plain">${schwer.map(n=>`<li>${Q[n][0]}${Q[n][1]} <b>${Q[n][3]}</b>${/^,/.test(Q[n][2])?'':' '}${Q[n][2]} (wrong: ${S.err[n]}×)</li>`).join('')}</ul>`:''}`)}
 vorladen([T.cover,...T.pic]);
 Konto.bereit.then(()=>{S={...frisch(),...(Konto.lies(T.id)||{})};if((S.scr==='runde'&&!S.blocks.length)||(S.scr==='fertig'&&!(S.hist[S.r]||[]).length)||!['cover','runde','fertig','punkte'].includes(S.scr))S.scr='cover';zeig()});
 }

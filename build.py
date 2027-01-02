@@ -18,7 +18,7 @@ import hashlib, html, json, re
 from pathlib import Path
 W = Path(__file__).parent; O = W / 'public'
 FORMEN = {'have to', 'has to', "don't have to", "doesn't have to"}
-v = hashlib.sha1(b''.join((O / f).read_bytes() for f in ('app.css','konto.js','teile.js','geschichte.js','training.js','test.js','start.js'))).hexdigest()[:8]
+v = hashlib.sha1(b''.join((O / f).read_bytes() for f in ('app.css','konto.js','teile.js','geschichte.js','training.js','test.js','test2.js','start.js'))).hexdigest()[:8]
 
 def seite(ordner, titel, beschr, koerper, skripte, daten=''):
     t = '../' * (1 if ordner else 0)
@@ -72,7 +72,8 @@ for g in G:
           ['konto.js', 'teile.js', 'geschichte.js'], f'<script>const G={js(g)};</script>\n')
 TR = [{'id': 't1', 'titel': 'have to / has to', 'cover': 'door', 'art': 0, 'pic': ['food','bag','bath','suitcase','shake','cuddle']},
       {'id': 't2', 'titel': "don't have to / doesn't have to", 'cover': 'bath', 'art': 1, 'pic': ['box','out','islands','shake','door','cuddle']},
-      {'id': 't3', 'titel': 'must / must not', 'cover': 'foam', 'art': 2, 'erkl': 1, 'pic': ['dust','line','rice','point','pool','promise']}]
+      {'id': 't3', 'titel': 'must / must not', 'cover': 'foam', 'art': 2, 'erkl': 1, 'pic': ['dust','line','rice','point','pool','promise']},
+      {'id': 't4', 'titel': 'linking words', 'cover': 'thread', 'art': 3, 'erkl': 1, 'pic': ['detective','lift','bigsock','sockbag','ride','hat']}]
 for t in TR:
     n = t['id'][1:]; t['Q'] = json.loads((W / 'inhalt' / f'training-{n}.json').read_text('utf8')); assert len(t['Q']) == 50
     seite('training-' + n, t['titel'], f'50 very easy sentences: {t["titel"]}.', RAHMEN.format(t['titel'], ''), ['konto.js', 'teile.js', 'training.js'], f'<script>const T={js(t)};</script>\n')
@@ -91,13 +92,26 @@ def test():
 TEST = test()
 seite('test', 'Test', 'How good is your English? 20 sentences to build.', RAHMEN.format('Test', ''), ['konto.js', 'teile.js', 'test.js'], f'<script>const T={js(TEST)};</script>\n')
 
+def test2():
+    t = {'titel': 'Write the word!', 'cover': 'sockbag', 'themen': [], 'Q': []}
+    for z in (W / 'inhalt' / 'test-2.txt').read_text('utf8').splitlines():
+        if not z or z.startswith('# '): continue
+        x = [y.strip() for y in z.split('|')]
+        if z.startswith('== '): t['themen'].append({'t': x[0][3:], 'link': x[1]}); continue
+        m = re.fullmatch(r'([^{}]*)\{([^{}]+)\}([^{}]*)', x[1]); assert m, z
+        t['Q'].append([len(t['themen']) - 1, x[0], m[1].strip(), m[3].strip(), m[2].split(';'), x[2] if len(x) > 2 else ''])
+    for i in range(len(t['themen'])): assert sum(q[0] == i for q in t['Q']) == 12, i
+    return t
+TEST2 = test2()
+seite('test-2', TEST2['titel'], 'Linking words and must: 20 sentences, write the missing word.', RAHMEN.format(TEST2['titel'], ''), ['konto.js', 'teile.js', 'test2.js'], f'<script>const T={js(TEST2)};</script>\n')
+
 def kachel(ziel, bild, titel, k, art=''):
     b = '<span data-mond></span>' if bild == 'moon' else f'<img src="img/{bild}.jpg" width="1200" height="800" alt="">'
     return f'<a class="tile" href="{ziel}/">{b}<div><h3>{titel}</h3><p data-p="{k}"></p></div></a>'
 start = f'''<main><div class="hero"><div><h1>Capybara English</h1><p id="wer" class="small" style="margin:0"></p></div><div class="sum"><span id="summe">0</span>points</div></div>
 <h2 class="sec">Stories</h2><div class="grid">{''.join(kachel('capybara-'+g['id'][1:], {'c3':'suitcase'}.get(g['id'], g['cover']) , f"{g['id'][1:]}. {g['titel']}", g['id']) for g in G)}</div>
 <h2 class="sec">Training</h2><div class="grid">{''.join(kachel('training-'+t['id'][1:], t['cover'], t['titel'].replace("'", '’'), t['id']) for t in TR)}</div>
-<h2 class="sec">Test</h2><div class="grid">{kachel('test', TEST['cover'], 'How good are you?', 'test')}</div>
+<h2 class="sec">Test</h2><div class="grid">{kachel('test', TEST['cover'], 'How good are you?', 'test')}{kachel('test-2', TEST2['cover'], TEST2['titel'], 'test2')}</div>
 <h2 class="sec" hidden>Konto</h2><div class="card" style="margin-top:28px"><div class="in" id="konto" lang="de"></div></div>
 <footer lang="de"><a href="../">wiriwiri.at</a> · <a href="datenschutz/">Was wird gespeichert?</a></footer></main>
 <script>document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('[data-mond]').forEach(e=>e.outerHTML=MOND))</script>'''
