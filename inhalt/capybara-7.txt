@@ -1,5 +1,5 @@
 # The Red Sock
-cover trunk
+cover detective
 erklaerung
 == The last morning
 []
@@ -10,14 +10,14 @@ Capybara {doesn't have to|×has to} pack. He only has a carrot. It is in a small
 Everything is in the suitcase, {but|+} one red sock is missing. Xenia can't go home without it {because|+} it is her favourite sock.
 “You must look in the teapot {before|+} you cry,” says Capybara.
 == The detective
-[]
+[detective]
 woerter because, so, but, until, if
 There is no sock in the teapot.
 “This is a case for a detective,” says Capybara. “You {must not|×must} touch anything.”
 He puts on Xenia's sunglasses {because|+} detectives always wear sunglasses. The room is very small, {so|+} he has to walk backwards. He walks backwards {until|+} he hits the red suitcase.
 He stops. He looks at it for a long time.
 == Brrrp
-[trunk]
+[brrrp]
 woerter because, so, but, or, suddenly
 “You {must|×must not} knock,” says Capybara.
 Xenia knocks. Nothing happens. {Suddenly|+}, the suitcase says “Brrrp”.
@@ -26,14 +26,14 @@ Xenia opens it. Wiriwiri is lying on all the clothes.
 Wiriwiri opens one eye, {but|+} he doesn't get up. Xenia {has to|she} carry him.
 Under Wiriwiri, there are two towels and a spoon. No sock.
 == The lift
-[]
+[lift]
 woerter first, after that, while, but, so
 Now they have a plan. {First|+}, they look in the bathroom. {After that|+}, they go to the lift.
 Xenia looks behind a big plant {while|+} Capybara rides up and down. He likes the lift, {so|+} he goes to the third floor four times.
 “You {don't have to|you} push every button!” says Xenia.
 “A detective {has to|he} know every floor,” says Capybara.
 == The cook
-[]
+[bigsock]
 woerter when, while, so, but, or
 In the breakfast room, there is a cook with a white hat. He laughs {when|+} he sees the sunglasses.
 “Is this your sock?” he asks.
@@ -43,7 +43,7 @@ Capybara is hungry, {so|+} he takes the carrot.
 “It's a present,” says the cook. “You {don't have to|×must not} pay.”
 Capybara puts the carrot in his small red bag.
 == The red thread
-[]
+[thread]
 woerter until, if, so, but, or
 There is a red thread on the floor.
 “That's from my sock!” says Xenia.
@@ -52,7 +52,7 @@ They follow the thread {until|+} it stops, {but|+} they can't see the sock. The 
 He takes a carrot out of his small red bag. He eats it very slowly.
 Xenia looks at the bag. She looks at it for a long time.
 == The bag
-[]
+[sockbag]
 woerter when, so, but, until, suddenly
 {Suddenly|+}, Xenia sees a little white heart on the bag. Her sock has a little white heart, too.
 “That isn't a bag,” she says. “That's my sock!”
@@ -61,7 +61,7 @@ woerter when, so, but, until, suddenly
 “Nobody ever asks me,” says Capybara. “You {have to|you} ask.”
 Xenia wants to shout. She breathes. Then she laughs so loudly that Wiriwiri opens both eyes.
 == The bus
-[]
+[ride]
 woerter so, but, if, until, before
 It is ten to eleven.
 “We {must|×must not} run!” says Xenia. “We can't catch the bus {if|+} we don't run now!”
@@ -70,7 +70,7 @@ Capybara never runs, {so|+} Xenia has to push him. She pushes and pushes {until|
 Capybara looks at his carrot. He has no bag now. Xenia takes the red sock and gives it to him.
 “Now it is a bag again,” she says.
 == Home
-[cuddle]
+[hat]
 woerter because, so, but, until, if
 They are at home. Xenia is wearing only one sock {because|+} the other one is a bag now.
 She wants to put on her green socks, {but|+} one green sock is missing.
