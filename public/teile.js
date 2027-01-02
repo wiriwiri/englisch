@@ -48,6 +48,7 @@ const rein=s=>String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[^a-z
 const fast=(a,b)=>{if(a===b)return true;if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;const x=a.slice(i),y=b.slice(i);
   return x.slice(1)===y||x===y.slice(1)||x.slice(1)===y.slice(1)||x.length>1&&x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2)};
 /* 2 = richtig, 1 = richtig mit Tippfehler, 0 = falsch. Bei must zählt jede Form genau. */
-const wert=(q,s)=>{const e=rein(s),r=q[4].map(rein);if(!e)return 0;if(r.includes(e))return 2;if(q[5]||BW[e])return 0;return r.some(x=>x.length>4&&fast(e,x))?1:0};
-const grund=(q,s)=>{const r=q[4][0],e=rein(s);if(q[5])return/ to /.test(' '+e+' ')?'Nach must kommt kein „to“.':r.includes('not')?'must not = nicht dürfen. Danach kommt die Grundform.':'must = müssen. Danach kommt die Grundform ohne „to“.';
+const wert=(q,s)=>{const e=rein(s),r=q[4].map(rein);if(!e)return 0;if(r.includes(e))return 2;if(q[5])return r.some(x=>x.replace(/'/g,'')===e.replace(/'/g,''))?1:0;if(BW[e])return 0;return r.some(x=>x.length>4&&fast(e,x))?1:0};
+const grund=(q,s)=>{const r=q[4][0],e=rein(s);if(q[5]&&!/^must/.test(r))return/^(much|many)$/.test(r)?erkl(r,'×'+(r==='much'?'many':'much')):/^can/.test(r)?'Nach can und can’t kommt die Grundform ohne „to“.':(/^has/.test(r)?'Bei he, she, it: has to':/^have/.test(r)?'Bei I, you, we, they: have to':/^doesn/.test(r)?'nicht müssen, bei he, she, it: doesn’t have to':'nicht müssen, bei I, you, we, they: don’t have to')+'. Danach kommt die Grundform.';
+  if(q[5])return/ to /.test(' '+e+' ')?'Nach must kommt kein „to“.':r.includes('not')?'must not = nicht dürfen. Danach kommt die Grundform.':'must = müssen. Danach kommt die Grundform ohne „to“.';
   return(e==='also'?'also = auch. ':BW[e]?`${e} = ${BW[e]}. `:'')+`Hier passt: ${r.toLowerCase()} = ${BW[r.toLowerCase()]}`};

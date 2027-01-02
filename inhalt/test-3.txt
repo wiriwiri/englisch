@@ -1,0 +1,57 @@
+# Zusätzliche Themen für den großen Test. Deutsch | Englisch mit {richtig;auch richtig} | Hilfe. Bindewörter und must kommen aus test-2.txt.
+== have to / has to | training-1/
+Wiriwiri muss schlafen. | Wiriwiri {has to sleep} now. | have to, sleep
+Ich muss nach Hause gehen. | I {have to go} home. | have to, go
+Wir müssen auf den Bus warten. | We {have to wait} for the bus. | have to, wait
+Xenia muss ihre Socke finden. | Xenia {has to find} her sock. | have to, find
+Capybara muss den Boden putzen. | Capybara {has to clean} the floor. | have to, clean
+Du musst mir zuhören. | You {have to listen} to me. | have to, listen
+Sie (die Kinder) müssen um sieben aufstehen. | They {have to get up} at seven. | have to, get up
+Nora muss den Koffer öffnen. | Nora {has to open} the suitcase. | have to, open
+Er muss lange nachdenken. | He {has to think} for a long time. | have to, think
+Die Kinder müssen den Ball suchen. | The children {have to look} for the ball. | have to, look
+Sie (Nora) muss die Hemden waschen. | She {has to wash} the shirts. | have to, wash
+Xenia und Nora müssen lachen. | Xenia and Nora {have to laugh}. | have to, laugh
+Meine Schwester muss den Bus erwischen. | My sister {has to catch} the bus. | have to, catch
+Mein Bruder muss früher gehen. | My brother {has to leave} earlier. | have to, leave
+Ich muss einen Brief schreiben. | I {have to write} a letter. | have to, write
+Der Koala muss still sitzen. | The koala {has to sit} still. | have to, sit
+== don't / doesn't have to | training-2/
+Xenia muss heute nicht kochen. | Xenia {doesn't have to cook;does not have to cook} today. | not have to, cook
+Du musst nicht mutig sein. | You {don't have to be;do not have to be} brave. | not have to, be
+Wir müssen nicht warten. | We {don't have to wait;do not have to wait}. | not have to, wait
+Er muss mir nicht helfen. | He {doesn't have to help;does not have to help} me. | not have to, help
+Ich muss heute nicht lernen. | I {don't have to study;do not have to study} today. | not have to, study
+Nora muss nicht im Bett bleiben. | Nora {doesn't have to stay;does not have to stay} in bed. | not have to, stay
+Die Kinder müssen hier nicht essen. | The children {don't have to eat;do not have to eat} here. | not have to, eat
+Sie (Nora) muss keine Uniform tragen. | She {doesn't have to wear;does not have to wear} a uniform. | not have to, wear
+Capybara muss nicht packen. | Capybara {doesn't have to pack;does not have to pack}. | not have to, pack
+Ihr müsst nicht laufen, wir haben Zeit. | You {don't have to run;do not have to run}, we have time. | not have to, run
+Mein Vater muss am Sonntag nicht arbeiten. | My father {doesn't have to work;does not have to work} on Sunday. | not have to, work
+Xenia und Nora müssen nicht bezahlen. | Xenia and Nora {don't have to pay;do not have to pay}. | not have to, pay
+Wiriwiri muss nicht aufstehen. | Wiriwiri {doesn't have to get up;does not have to get up}. | not have to, get up
+Ich muss das Buch nicht kaufen. | I {don't have to buy;do not have to buy} the book. | not have to, buy
+Meine Katze muss nicht zum Arzt gehen. | My cat {doesn't have to go;does not have to go} to the doctor. | not have to, go
+Wir müssen das Zimmer nicht aufräumen. | We {don't have to tidy;do not have to tidy} the room. | not have to, tidy
+== can / can't | capybara-6/#u4
+Ich kann schnell schwimmen. | I {can swim} fast. | can, swim
+Xenia kann ihre Socke nicht finden. | Xenia {can't find;cannot find;can not find} her sock. | can, find
+Sie (Nora) kann Reis kochen. | She {can cook} rice. | can, cook
+Wir können heute nicht kommen. | We {can't come;cannot come;can not come} today. | can, come
+Der Koala kann gut klettern. | The koala {can climb} well. | can, climb
+Er kann das Bild nicht sehen. | He {can't see;cannot see;can not see} the picture. | can, see
+Du kannst hier sitzen. | You {can sit} here. | can, sit
+Capybara kann nicht fliegen. | Capybara {can't fly;cannot fly;can not fly}. | can, fly
+== much / many | capybara-6/#u1
+Da sind so viele Bälle! | There are so {many} balls! | much / many
+Wir haben nicht viel Zeit. | We don't have {much} time. | much / many
+Wie viele Karotten isst Capybara? | How {many} carrots does Capybara eat? | much / many
+Wie viel Geld hast du? | How {much} money do you have? | much / many
+Xenia hat so viele Ideen. | Xenia has so {many} ideas. | much / many
+Ich trinke nicht viel Milch. | I don't drink {much} milk. | much / many
+Es sind nicht viele Kinder im Bad. | There aren't {many} children in the pool. | much / many
+Da ist nicht viel Wasser in der Wanne. | There isn't {much} water in the bath. | much / many
+Wie viele Perlen brauchst du? | How {many} beads do you need? | much / many
+Wie viel Suppe willst du? | How {much} soup do you want? | much / many
+Da sind zu viele Socken im Koffer. | There are too {many} socks in the suitcase. | much / many
+Capybara macht nicht viel Lärm. | Capybara doesn't make {much} noise. | much / many

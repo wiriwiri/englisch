@@ -92,9 +92,9 @@ def test():
 TEST = test()
 seite('test', 'Test', 'How good is your English? 20 sentences to build.', RAHMEN.format('Test', ''), ['konto.js', 'teile.js', 'test.js'], f'<script>const T={js(TEST)};</script>\n')
 
-def test2():
+def test2(datei='test-2.txt', je=20):
     t = {'titel': 'Write the word!', 'cover': 'desk', 'themen': [], 'Q': []}
-    for z in (W / 'inhalt' / 'test-2.txt').read_text('utf8').splitlines():
+    for z in (W / 'inhalt' / datei).read_text('utf8').splitlines():
         if not z or z.startswith('# '): continue
         x = [y.strip() for y in z.split('|')]
         if z.startswith('== '): 
@@ -103,13 +103,20 @@ def test2():
             nr = n.index(th); continue
         m = re.fullmatch(r'([^{}]*)\{([^{}]+)\}([^{}]*)', x[1]); assert m, z
         t['Q'].append([nr, x[0], m[1].strip(), m[3].strip(), m[2].split(';'), x[2] if len(x) > 2 else ''])
-    for i in range(len(t['themen'])): assert sum(q[0] == i for q in t['Q']) == 20, i
+    for i in range(len(t['themen'])): assert sum(q[0] == i for q in t['Q']) == je or not je, i
     return t
 TEST2 = test2()
 seite('test-2', TEST2['titel'], 'Linking words and must: 20 sentences, write the missing word.', RAHMEN.format(TEST2['titel'], ''), ['konto.js', 'teile.js', 'test2.js'], f'<script>const T={js(TEST2)};</script>\n')
 
-TEST3 = {**TEST2, 'titel': 'The big test', 'cover': 'neck'}
-seite('test-3', TEST3['titel'], 'Linking words and must: 50 sentences, ten on a page.', RAHMEN.format(TEST3['titel'], ''), ['konto.js', 'teile.js', 'test3.js'], f'<script>const T={js(TEST3)};</script>\n')
+def test3():
+    a = test2('test-3.txt', 0); th = a['themen'] + [TEST2['themen'][4], {'t': 'linking words', 'link': 'training-4/'}]
+    # Gruppen: [Thema, Anzahl im Test]; zusammen 50
+    gr = [[0, 9], [1, 9], [2, 4], [3, 6], [5, 4], [5, 4], [5, 4], [5, 4], [4, 6]]
+    Q = [q + [q[0]] for q in a['Q']] + [[gr[q[0] + 4][0]] + q[1:] + [q[0] + 4] for q in TEST2['Q']]
+    assert sum(n for _, n in gr) == 50 and all(sum(q[6] == i for q in Q) >= n for i, (_, n) in enumerate(gr))
+    return {'titel': 'The big test', 'cover': 'neck', 'themen': th, 'gruppen': gr, 'Q': Q}
+TEST3 = test3()
+seite('test-3', TEST3['titel'], 'have to, must, can, much / many and linking words: 50 sentences, ten on a page.', RAHMEN.format(TEST3['titel'], ''), ['konto.js', 'teile.js', 'test3.js'], f'<script>const T={js(TEST3)};</script>\n')
 
 def kachel(ziel, bild, titel, k, art=''):
     b = '<span data-mond></span>' if bild == 'moon' else f'<img src="img/{bild}.jpg" width="1200" height="800" alt="">'
