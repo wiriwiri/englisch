@@ -20,7 +20,7 @@ import hashlib, html, json, re
 from pathlib import Path
 W = Path(__file__).parent; O = W / 'public'
 FORMEN = {'have to', 'has to', "don't have to", "doesn't have to"}
-v = hashlib.sha1(b''.join((O / f).read_bytes() for f in ('app.css','konto.js','teile.js','geschichte.js','training.js','test.js','test2.js','test3.js','start.js'))).hexdigest()[:8]
+v = hashlib.sha1(b''.join((O / f).read_bytes() for f in ('app.css','konto.js','teile.js','geschichte.js','training.js','test.js','test2.js','test3.js','verben.js','start.js'))).hexdigest()[:8]
 
 def seite(ordner, titel, beschr, koerper, skripte, daten=''):
     t = '../' * (1 if ordner else 0)
@@ -122,12 +122,23 @@ def test3():
 TEST3 = test3()
 seite('test-3', TEST3['titel'], 'have to, must, can, much / many and linking words: 50 sentences, ten on a page.', RAHMEN.format(TEST3['titel'], ''), ['konto.js', 'teile.js', 'test3.js'], f'<script>const T={js(TEST3)};</script>\n')
 
+def verben():
+    bl = []
+    for z in (W / 'inhalt' / 'verben.txt').read_text('utf8').splitlines():
+        if not z or z.startswith('# '): continue
+        if z.startswith('== '): bl.append([]); continue
+        x = [y.strip() for y in z.split('|')]; assert len(x) == 4, z; bl[-1].append(x)
+    assert all(len(b) == 6 for b in bl) and len({v[0] for b in bl for v in b}) == 6 * len(bl)
+    return {'titel': 'go – went – gone', 'cover': 'crunch', 'B': bl}
+VERBEN = verben()
+seite('verben', VERBEN['titel'], 'Irregular verbs: match and write the three forms.', RAHMEN.format(VERBEN['titel'], ''), ['konto.js', 'teile.js', 'verben.js'], f'<script>const T={js(VERBEN)};</script>\n')
+
 def kachel(ziel, bild, titel, k, art=''):
     b = '<span data-mond></span>' if bild == 'moon' else f'<img src="img/{bild}.jpg" width="1200" height="800" alt="">'
     return f'<a class="tile" href="{ziel}/">{b}<div><h3>{titel}</h3><p data-p="{k}"></p></div></a>'
 start = f'''<main><div class="hero"><div><h1>Capybara English</h1><p id="wer" class="small" style="margin:0"></p></div><div class="sum"><span id="summe">0</span>points</div></div>
 <h2 class="sec">Stories</h2><div class="grid">{''.join(kachel('capybara-'+g['id'][1:], {'c3':'suitcase'}.get(g['id'], g['cover']) , f"{g['id'][1:]}. {g['titel']}", g['id']) for g in G)}</div>
-<h2 class="sec">Training</h2><div class="grid">{''.join(kachel('training-'+t['id'][1:], t['cover'], t['titel'].replace("'", '’'), t['id']) for t in TR)}</div>
+<h2 class="sec">Training</h2><div class="grid">{''.join(kachel('training-'+t['id'][1:], t['cover'], t['titel'].replace("'", '’'), t['id']) for t in TR)}{kachel('verben', VERBEN['cover'], VERBEN['titel'], 'verben')}</div>
 <h2 class="sec">Test</h2><div class="grid">{kachel('test', TEST['cover'], 'How good are you?', 'test')}{kachel('test-2', TEST2['cover'], TEST2['titel'], 'test2')}{kachel('test-3', TEST3['cover'], TEST3['titel'], 'test3')}</div>
 <h2 class="sec" hidden>Konto</h2><div class="card" style="margin-top:28px"><div class="in" id="konto" lang="de"></div></div>
 <footer lang="de"><a href="../">wiriwiri.at</a> · <a href="datenschutz/">Was wird gespeichert?</a></footer></main>

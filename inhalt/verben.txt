@@ -1,0 +1,57 @@
+# Grundform | Vergangenheit | dritte Form | Deutsch. 6 Verben pro Block. Neue Blöcke unten anfügen.
+== Block 1
+go | went | gone | gehen
+be | was / were | been | sein
+have | had | had | haben
+do | did | done | tun
+say | said | said | sagen
+make | made | made | machen
+== Block 2
+come | came | come | kommen
+run | ran | run | laufen
+see | saw | seen | sehen
+eat | ate | eaten | essen
+give | gave | given | geben
+take | took | taken | nehmen
+== Block 3
+sing | sang | sung | singen
+swim | swam | swum | schwimmen
+drink | drank | drunk | trinken
+begin | began | begun | beginnen
+ring | rang | rung | läuten
+sit | sat | sat | sitzen
+== Block 4
+think | thought | thought | denken
+bring | brought | brought | bringen
+buy | bought | bought | kaufen
+catch | caught | caught | fangen
+teach | taught | taught | unterrichten
+tell | told | told | erzählen
+== Block 5
+write | wrote | written | schreiben
+speak | spoke | spoken | sprechen
+break | broke | broken | zerbrechen
+wake | woke | woken | aufwachen
+forget | forgot | forgotten | vergessen
+hide | hid | hidden | verstecken
+== Block 6
+find | found | found | finden
+lose | lost | lost | verlieren
+leave | left | left | weggehen
+sleep | slept | slept | schlafen
+feel | felt | felt | fühlen
+meet | met | met | treffen
+== Block 7
+know | knew | known | wissen, kennen
+fly | flew | flown | fliegen
+grow | grew | grown | wachsen
+throw | threw | thrown | werfen
+draw | drew | drawn | zeichnen
+blow | blew | blown | blasen
+== Block 8
+put | put | put | legen, stellen
+cut | cut | cut | schneiden
+read | read | read | lesen
+win | won | won | gewinnen
+wear | wore | worn | tragen (Kleidung)
+fall | fell | fallen | fallen
