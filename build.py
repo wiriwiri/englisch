@@ -77,7 +77,7 @@ TR = [{'id': 't1', 'titel': 'have to / has to', 'cover': 'door', 'art': 0, 'pic'
       {'id': 't2', 'titel': "don't have to / doesn't have to", 'cover': 'bath', 'art': 1, 'pic': ['box','out','islands','shake','door','cuddle']},
       {'id': 't3', 'titel': 'must / must not', 'cover': 'foam', 'art': 2, 'erkl': 1, 'pic': ['dust','line','rice','point','pool','promise']},
       {'id': 't4', 'titel': 'linking words', 'cover': 'string', 'art': 3, 'erkl': 1, 'pic': ['detective','lift','bigsock','sockbag','ride','hat']},
-      {'id': 't5', 'titel': 'yesterday: went, made, told …', 'cover': 'cuddle', 'art': 4, 'erkl': 1, 'tipp': 1, 'pic': ['plop','kitchen','beadbath','desk','mmpf','neck']}]
+      {'id': 't5', 'titel': 'yesterday: went, made, told …', 'cover': 'twosnow', 'art': 4, 'erkl': 1, 'tipp': 1, 'pic': ['snowpaw','crunch','burp','achoo','hatwake','puddle']}]
 for t in TR:
     n = t['id'][1:]; t['Q'] = json.loads((W / 'inhalt' / f'training-{n}.json').read_text('utf8')); assert len(t['Q']) == 50
     seite('training-' + n, t['titel'], f'50 easy sentences: {t["titel"]}.', RAHMEN.format(t['titel'], ''), ['konto.js', 'teile.js', 'training.js'], f'<script>const T={js(t)};</script>\n')

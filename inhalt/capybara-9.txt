@@ -1,5 +1,5 @@
 # The Snow Capybara
-cover cuddle
+cover snowhat
 erklaerung
 aufwaermen go-went, make-made, tell-told, say-said, is-was, are-were, have-had, come-came, give-gave, eat-ate, see-saw, take-took
 == White
@@ -12,7 +12,7 @@ It was very quiet outside. Xenia {opened|?open} one eye. Then she opened the oth
 “Is she ill?” asked Capybara.
 She only found two different socks, {but|+} that was normal.
 == Broken water
-[]
+[snowpaw]
 woerter because, so, but, when, or
 Capybara stood at the door. He put one foot into the snow. He looked at it. Then he took his foot back.
 “This water is broken,” he {said|?say}. “It doesn't move.”
@@ -29,7 +29,7 @@ So they {made|?make} a snow capybara. {First|+}, they made a big round tummy. It
 “He is beautiful,” {said|?say} Xenia.
 “He is very quiet,” said Capybara. “I like him.”
 == The hat
-[]
+[snowhat]
 woerter and, because, so, but, until
 “He needs a nose,” said Xenia. “And a hat!”
 She looked for a carrot in the kitchen. There {were|?be} no carrots. Capybara {looked|?look} at the sky. There {was|?be} a bit of carrot on his chin.
@@ -37,14 +37,14 @@ On the garden bench, there was something soft and grey. Xenia {took|?take} it {a
 “What a nice, warm hat!” she said. Then she {went|?go} to the shop.
 “Brrrp,” {said|?say} the hat, but Xenia didn't hear it {because|+} she was already on the street.
 == Don't move!
-[]
+[twosnow]
 woerter because, so, but, until, or
 “Wait here!” Xenia {shouted|?shout} from the street. “Don't move!”
 Capybara sat down next to the snow capybara. He didn't move {because|+} Xenia {told|?tell} him that.
 It snowed on his back. It snowed on his head. It snowed on his nose. After ten minutes, he {was|?be} white, too. Only the scarf was still red.
 Now there {were|?be} two snow capybaras in the garden. One {had|?have} a hat. One had a scarf. They {looked|?look} the same, {but|+} one of them was hungry.
 == Crunch
-[]
+[crunch]
 woerter when, but, so, suddenly, or
 A little girl and her brother {came|?come} along the street. They stopped {when|+} they {saw|?see} the garden.
 “Look! Two snow bears!” said the boy.
@@ -65,7 +65,7 @@ The baker {closed|?close} his shop, {and|+} his wife got her camera.
 Soon there {were|?be} twenty children in the garden. They all {had|?have} carrots. They stood in a long line.
 “He only eats {if|+} you are very quiet,” {said|?say} the girl.
 == Fourteen carrots
-[]
+[burp]
 woerter because, so, but, if, until
 Crunch. Crunch. Crunch.
 Capybara {ate|?eat} carrot after carrot. He only moved his mouth.
@@ -84,7 +84,7 @@ She {laughed|?laugh} {because|+} it {was|?be} her scarf. She {went|?go} to the f
 “Are you full?” she whispered.
 “Almost,” said the snow capybara.
 == It can talk!
-[]
+[achoo]
 woerter when, so, but, suddenly, or
 For one second, it {was|?be} very quiet.
 “IT CAN TALK!” screamed twenty children.
@@ -95,16 +95,16 @@ They stopped screaming {when|+} they {saw|?see} him.
 “Were my carrots good?” she {asked|?ask}.
 “The third one was the best,” said Capybara.
 == The hat wakes up
-[]
+[hatwake]
 woerter suddenly, so, but, until, if
-Xenia {gave|?give} her carrot to the real snow capybara. Now he {had|?have} a nose at last.
+Xenia {gave|?give} her carrot to the real snow capybara. Now he {had|?have} a nose at last. Capybara put the red scarf round his neck.
 {Suddenly|+}, the hat {said|?say} “Brrrp”. It {opened|?open} one eye. It climbed down and {went|?go} into the house.
 Nobody moved.
 “That was my hat,” said Xenia slowly.
 “He was a good hat,” said Capybara. “He didn't talk much.”
 They {were|?be} all cold, so they went inside, too, and {made|?make} hot chocolate. Xenia {told|?tell} the children about the parcel, {but|+} nobody believed her.
 == Today
-[]
+[puddle]
 woerter because, so, but, until, or
 That {was|?be} yesterday. Today {is|?be} Monday, and the sun is shining. There is only a big puddle in the garden. In the puddle, there is a carrot.
 Xenia is sad {because|+} the snow capybara is gone.
