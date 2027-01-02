@@ -7,6 +7,9 @@ Textformat der Geschichten (inhalt/capybara-*.txt):
   {has to|he}        Lücke: richtige Form | Hinweis (he → has to)
   @Text              Brief oder Zettel
   {must not|×don't have to}  Lücke: richtige Form | × falsche Form (für alles außer have/has)
+  {because|+}        Lücke für ein Bindewort; zur Auswahl steht die Zeile „woerter“ der Seite
+  woerter because, so, but   Bindewörter zur Auswahl, steht in der Seite nach [bild]
+  {because|~so}      Bindewort in den Übungen: richtiges | falsches Wort
   erklaerung         bei Fehlern erscheint eine kurze deutsche Erklärung
   == EXTRA           10 freiwillige Sätze, einer pro Zeile
   == EXTRA Titel     dasselbe als eigene Übung, mehrere pro Geschichte möglich
@@ -39,9 +42,10 @@ def lies(f):
     for z in f.read_text('utf8').splitlines():
         z = z.strip()
         if not z: continue
-        for w, x in LUECKE.findall(z): assert x[1:] and x[1:] != w if x[0] == '×' else w in FORMEN, (f.name, w)
+        for w, x in LUECKE.findall(z): assert x == '+' or x[1:] and x[1:] != w if x[0] in '×~+' else w in FORMEN, (f.name, w)
         if z.startswith('# '): g['titel'] = z[2:]
         elif z.startswith('cover '): g['cover'] = z[6:]
+        elif z.startswith('woerter '): g['teile'][-1]['s'][-1]['w'] = z[8:].split(', ')
         elif z == 'erklaerung': g['erkl'] = 1
         elif z.startswith('== EXTRA'):
             extra = True
@@ -55,6 +59,7 @@ def lies(f):
     for t in g['teile']:
         for s in t['s']:
             assert s['p'], (f.name, t['t'])
+            for w, x in LUECKE.findall(' '.join(s['p'])): assert x != '+' or w.lower() in s['w'], (f.name, t['t'], w)
             for b in s['b']: assert (O / 'img' / f'{b}.jpg').exists(), b
     assert len(g['extra']) == 10 * max(1, len(g['ueb']))
     return g
@@ -62,7 +67,7 @@ def lies(f):
 RAHMEN = '<main><div id="top"></div><div class="card"><div id="card"><div class="in"><h1>{}</h1><noscript><p>Please turn on JavaScript.</p></noscript></div></div>{}</div></main>'
 G = [lies(f) for f in sorted((W / 'inhalt').glob('capybara-*.txt'))]
 for g in G:
-    seite('capybara-' + g['id'][1:], g['titel'], f'“{g["titel"]}”: a funny English story with Xenia, Wiriwiri and Capybara. Practise have to and don’t have to.',
+    seite('capybara-' + g['id'][1:], g['titel'], f'“{g["titel"]}”: a funny English story with Xenia, Wiriwiri and Capybara. Practise {"linking words" if any("w" in s for t in g["teile"] for s in t["s"]) else "have to and don’t have to"}.',
           RAHMEN.format(g['titel'], '<div id="tray" hidden><p id="tip" aria-live="polite"></p><div id="act"></div></div>'),
           ['konto.js', 'teile.js', 'geschichte.js'], f'<script>const G={js(g)};</script>\n')
 TR = [{'id': 't1', 'titel': 'have to / has to', 'cover': 'door', 'art': 0, 'pic': ['food','bag','bath','suitcase','shake','cuddle']},

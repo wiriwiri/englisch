@@ -1,0 +1,126 @@
+# The Red Sock
+cover trunk
+erklaerung
+== The last morning
+[]
+woerter because, so, but, before, or
+It is the last morning at the hotel. The bus leaves at eleven.
+“We {must not|×must} be late,” says Xenia.
+Capybara {doesn't have to|×has to} pack. He only has a carrot. It is in a small red bag.
+Everything is in the suitcase, {but|+} one red sock is missing. Xenia can't go home without it {because|+} it is her favourite sock.
+“You must look in the teapot {before|+} you cry,” says Capybara.
+== The detective
+[]
+woerter because, so, but, until, if
+There is no sock in the teapot.
+“This is a case for a detective,” says Capybara. “You {must not|×must} touch anything.”
+He puts on Xenia's sunglasses {because|+} detectives always wear sunglasses. The room is very small, {so|+} he has to walk backwards. He walks backwards {until|+} he hits the red suitcase.
+He stops. He looks at it for a long time.
+== Brrrp
+[trunk]
+woerter because, so, but, or, suddenly
+“You {must|×must not} knock,” says Capybara.
+Xenia knocks. Nothing happens. {Suddenly|+}, the suitcase says “Brrrp”.
+Xenia opens it. Wiriwiri is lying on all the clothes.
+“He sleeps in there {because|+} the hotel bed is too hard,” says Xenia. “He must get up now, {or|+} we can't look under him.”
+Wiriwiri opens one eye, {but|+} he doesn't get up. Xenia {has to|she} carry him.
+Under Wiriwiri, there are two towels and a spoon. No sock.
+== The lift
+[]
+woerter first, after that, while, but, so
+Now they have a plan. {First|+}, they look in the bathroom. {After that|+}, they go to the lift.
+Xenia looks behind a big plant {while|+} Capybara rides up and down. He likes the lift, {so|+} he goes to the third floor four times.
+“You {don't have to|you} push every button!” says Xenia.
+“A detective {has to|he} know every floor,” says Capybara.
+== The cook
+[]
+woerter when, while, so, but, or
+In the breakfast room, there is a cook with a white hat. He laughs {when|+} he sees the sunglasses.
+“Is this your sock?” he asks.
+The sock is red, {but|+} it is as big as Xenia.
+“Do you want the big sock, {or|+} do you want a carrot?” asks the cook.
+Capybara is hungry, {so|+} he takes the carrot.
+“It's a present,” says the cook. “You {don't have to|×must not} pay.”
+Capybara puts the carrot in his small red bag.
+== The red thread
+[]
+woerter until, if, so, but, or
+There is a red thread on the floor.
+“That's from my sock!” says Xenia.
+They follow the thread {until|+} it stops, {but|+} they can't see the sock. The thread stops under Capybara, {so|+} he has to stand up.
+“Interesting,” he says. “You {must|×must not} be quiet now. A detective {has to|he} think. I can help you {if|+} you give me five minutes.”
+He takes a carrot out of his small red bag. He eats it very slowly.
+Xenia looks at the bag. She looks at it for a long time.
+== The bag
+[]
+woerter when, so, but, until, suddenly
+{Suddenly|+}, Xenia sees a little white heart on the bag. Her sock has a little white heart, too.
+“That isn't a bag,” she says. “That's my sock!”
+“It is a sock {when|+} a foot is in it,” says Capybara. “It is a bag {when|+} a carrot is in it.”
+“You are the detective, {but|+} you are the thief, too!”
+“Nobody ever asks me,” says Capybara. “You {have to|you} ask.”
+Xenia wants to shout. She breathes. Then she laughs so loudly that Wiriwiri opens both eyes.
+== The bus
+[]
+woerter so, but, if, until, before
+It is ten to eleven.
+“We {must|×must not} run!” says Xenia. “We can't catch the bus {if|+} we don't run now!”
+Capybara never runs, {so|+} Xenia has to push him. She pushes and pushes {until|+} they reach the bus. They get in one minute {before|+} the bus leaves.
+“You {must not|×must} eat on the bus,” says the driver.
+Capybara looks at his carrot. He has no bag now. Xenia takes the red sock and gives it to him.
+“Now it is a bag again,” she says.
+== Home
+[cuddle]
+woerter because, so, but, until, if
+They are at home. Xenia is wearing only one sock {because|+} the other one is a bag now.
+She wants to put on her green socks, {but|+} one green sock is missing.
+“Oh no,” says Xenia. “Not again!”
+She looks at Capybara. He only has his red bag. She looks everywhere {until|+} she finds Wiriwiri. He is sleeping on the sofa. The green sock is on his head.
+“That's my sock!” says Xenia.
+“It is a sock when a foot is in it,” says Capybara. “It is a hat when a head is in it.”
+“Brrrp,” says Wiriwiri.
+“You {must not|×must} wake him up,” says Capybara. “He is wearing a hat.”
+== EXTRA because / so
+Xenia is sad {because|~so} her sock is missing.
+It is late, {so|~because} we must run.
+Capybara eats a carrot {because|~so} he is hungry.
+The bed is too hard, {so|~because} Wiriwiri sleeps in the suitcase.
+The cook laughs {because|~so} Capybara wears sunglasses.
+It is raining, {so|~because} we stay in the hotel.
+We can't swim {because|~so} the pool is closed.
+The suitcase is heavy, {so|~because} Capybara carries it.
+You must be quiet {because|~so} Wiriwiri is sleeping.
+I don't have a bag, {so|~because} I take a sock.
+== EXTRA while and other words
+Wiriwiri sleeps {while|~but} the others work.
+Look left and right {before|~while} you cross the street.
+Xenia packs the suitcase {while|~or} Capybara eats a carrot.
+We wait here {until|~while} the bus comes.
+Capybara sings {while|~or} Xenia has a shower.
+First, we go to the zoo, {and|~while} then we go home.
+Wash your hands {before|~while} you start to cook.
+I listen to music {while|~or} I tidy my room.
+Close the door {after|~while} you come in.
+Nora reads a book {while|~or} her hamster sleeps.
+== EXTRA but / or / if / when
+The sock is red, {but|~or} it is too big.
+Do you want tea, {or|~but} do you want milk?
+You can have a carrot {if|~but} you help me.
+Wiriwiri opens his eyes {when|~or} he smells food.
+Xenia looks everywhere, {but|~or} she can't find it.
+Hurry up, {or|~but} we miss the bus!
+I am happy {when|~but} I see my friends.
+We can't go in {if|~or} the door is closed.
+Capybara is big, {but|~if} he is very quiet.
+Is it a sock, {or|~when} is it a bag?
+== EXTRA must / must not / don't have to
+You {must not|×must} eat on the bus.
+The bus leaves now. We {must|×must not} run!
+It's a present. You {don't have to|×must not} pay.
+Shhh! You {must not|×must} wake him up.
+There is a lift. We {don't have to|×must not} walk.
+You {must|×must not} stop at a red light.
+It's hot! You {must not|×don't have to} touch it.
+The sock is clean. Xenia {doesn't have to|×must not} wash it.
+It's Sunday. Capybara {doesn't have to|×must not} get up early.
+You {must|×must not} be quiet. The koala is sleeping.
