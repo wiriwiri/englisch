@@ -66,7 +66,8 @@ for g in G:
           RAHMEN.format(g['titel'], '<div id="tray" hidden><p id="tip" aria-live="polite"></p><div id="act"></div></div>'),
           ['konto.js', 'teile.js', 'geschichte.js'], f'<script>const G={js(g)};</script>\n')
 TR = [{'id': 't1', 'titel': 'have to / has to', 'cover': 'door', 'art': 0, 'pic': ['food','bag','bath','suitcase','shake','cuddle']},
-      {'id': 't2', 'titel': "don't have to / doesn't have to", 'cover': 'bath', 'art': 1, 'pic': ['box','out','islands','shake','door','cuddle']}]
+      {'id': 't2', 'titel': "don't have to / doesn't have to", 'cover': 'bath', 'art': 1, 'pic': ['box','out','islands','shake','door','cuddle']},
+      {'id': 't3', 'titel': 'must / must not', 'cover': 'foam', 'art': 2, 'erkl': 1, 'pic': ['dust','line','rice','point','pool','promise']}]
 for t in TR:
     n = t['id'][1:]; t['Q'] = json.loads((W / 'inhalt' / f'training-{n}.json').read_text('utf8')); assert len(t['Q']) == 50
     seite('training-' + n, t['titel'], f'50 very easy sentences: {t["titel"]}.', RAHMEN.format(t['titel'], ''), ['konto.js', 'teile.js', 'training.js'], f'<script>const T={js(t)};</script>\n')

@@ -27,7 +27,7 @@ function frage(){const i=S.a.length,n=S.q[i],q=Q[n],k=karten(n),o=S.ord[i];zurue
   const b=karte([],`<div class="balken"><i style="width:${100*i/S.q.length}%"></i></div><h2 lang="de">${q[1]}</h2><div class="satz" aria-live="polite">${S.cur.map((x,j)=>`<button data-weg="${j}">${k[x].replace(/_/g,' ')}</button>`).join('')}</div><div class="worte">${o.map(x=>`<button data-x="${x}"${S.cur.includes(x)?' class="leer" disabled':''}>${k[x].replace(/_/g,' ')}</button>`).join('')}</div>`);
   b.querySelectorAll('[data-x]').forEach(e=>e.onclick=()=>{S.cur.push(+e.dataset.x);merk();zeig()});
   b.querySelectorAll('[data-weg]').forEach(e=>e.onclick=()=>{S.cur.splice(+e.dataset.weg,1);merk();zeig()});
-  const w=knopf(i+1<S.q.length?'Next':'Finish',()=>{S.a.push(S.cur.map(x=>k[x]));S.cur=[];if(S.a.length===S.q.length)fertig();merk();zeig(1)});w.disabled=!S.cur.length;b.append(w)}
+  const w=knopf(i+1<S.q.length?'Next':'Finish',()=>{S.a.push(S.cur.map(x=>k[x]));S.cur=[];if(S.a.length===S.q.length)fertig();merk();zeig(1)});w.disabled=S.cur.length!==q[2].length;b.append(w)}
 const ok=i=>satz(S.a[i],'')===satz(Q[S.q[i]][2],'');
 function fertig(){S.scr='ergebnis';const n=T.themen.map((_,t)=>S.q.filter((x,i)=>Q[x][0]===t&&ok(i)).length);
   S.q.forEach((x,i)=>{if(ok(i))Konto.punkte('test-'+x,1)});S.hist.push({d:heute(),n});S.hist=S.hist.slice(-20)}

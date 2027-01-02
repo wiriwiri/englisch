@@ -41,7 +41,7 @@ Xenia und Nora müssen nicht gewinnen. | Xenia_and_Nora don't have to win. | doe
 Du musst nicht alles wissen. | You don't have to know everything. | doesn't must
 Er muss keinen Hut tragen. | He doesn't have to wear a hat. | don't has
 Wir müssen heute nicht in die Schule gehen. | We don't have to go to school today. | doesn't must
-== must / must not | capybara-5/#u4
+== must / must not | training-3/
 Du darfst nicht schreien. | You must not shout. | don't to
 Du musst leise sein. | You must be quiet. | are to
 Wir müssen das Essen kochen. | We must cook dinner. | cooks to

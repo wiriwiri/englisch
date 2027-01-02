@@ -5,11 +5,15 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const paar=w=>/n't/.test(w)?["don't have to","doesn't have to"]:['have to','has to'];
 /* Auswahl zu einer Lücke: h beginnt mit × und der falschen Form, sonst have/has */
-const wahl=(w,h)=>{if(h[0]!=='×')return paar(w);const f=h.slice(1),l=[w,f];if(f==='much'||f==='many')return['much','many'];if(w.startsWith('must not')&&/n't/.test(f)||f==='must not')return l.sort((a,b)=>a==='must not'?-1:1);
+const wahl=(w,h)=>{if(h[0]!=='×')return paar(w);const f=h.slice(1),l=[w,f];if(f==='much'||f==='many')return['much','many'];if(/^ha(ve|s)$/.test(f)||f==='must')return[w,f].sort();
+  if(w==='must not'&&/n't/.test(f)||f==='must not')return l.sort((a,b)=>a==='must not'?-1:1);
   return[...w].reduce((a,c)=>a+c.charCodeAt(0),0)%2?l:l.reverse()};
 /* deutsche Erklärung nach einem Fehler */
 const erkl=(w,h)=>{if(h[0]!=='×'){if(h.startsWith('does '))return'Nach does kommt immer: have to';return/^(has|doesn)/.test(w)?`Bei he, she, it: ${w}`:`Bei I, you, we, they: ${w}`}
   const f=h.slice(1);
+  if(f==='must')return`Hier steht „to“: ${w} to`;
+  if(w==='must')return`Hier steht kein „to“: must (wie can)`;
+  if(/n't must/.test(f))return`„${f.split(' ').slice(0,2).join(' ')}“ gibt es nicht. Nicht dürfen heißt: must not`;
   if(w==='many')return'Das kann man zählen (eins, zwei, drei …): many';
   if(w==='much')return'Das kann man nicht zählen: much';
   if(w==='must not')return`must not = nicht dürfen. ${f} = nicht müssen. Hier ist es verboten.`;
@@ -25,7 +29,7 @@ const bilder=(l,w='')=>!l.length?'':`<div class="pics${l.length>1?' two':''}">${
 const warum=q=>q[4]&&q[4][0]==='×'?q[3]:(q[4]?`${q[4]} → `:`${q[1]==='I'?'I':q[1].toLowerCase()} → `)+q[3];
 const zeilen=(ids,Q,ans,b,e)=>ids.map((n,i)=>{const q=Q[n],a=ans[b+'-'+i],ok=a===q[3];
   return ty(`<div class="s"><p>${q[0]}${q[1]} <i class="${a?ok?'ok':'no':''}">${a?q[3]:'&nbsp;. . .&nbsp;'}</i> ${q[2]}</p>${a?`<b class="${ok?'ok':'no'}">${ok?'✓':warum(q)}</b>`:`<div>${wahl(q[3],q[4]||'').map((x,j)=>`<button data-k="${b}-${i}" data-j="${j}">${x}</button>`).join('')}</div>`}${e&&a&&!ok?`<em class="erkl" lang="de">${erkl(q[3],q[4])}</em>`:''}</div>`)}).join('');
-const BEISPIEL={0:"<span>I <b>have to</b> go.</span><span>She <b>has to</b> go.</span>",1:"<span>I <b>don’t have to</b> go. (= muss nicht)</span><span>She <b>doesn’t have to</b> go.</span>"};
+const BEISPIEL={0:"<span>I <b>have to</b> go.</span><span>She <b>has to</b> go.</span>",1:"<span>I <b>don’t have to</b> go. (= muss nicht)</span><span>She <b>doesn’t have to</b> go.</span>",2:"<span>I <b>can</b> go.</span><span>I <b>must</b> go.</span><span>I <b>have to</b> go.</span>"};
 /* Karte füllen; dasselbe Bild bleibt stehen, damit nichts flackert */
 let bildAlt=null;
 const fuelle=(b,h)=>{const c=$('card'),neu=b.join(),alt=c.querySelector('.pics');if(!(alt&&neu&&neu===bildAlt))c.innerHTML=bilder(b,'../')+'<div class="in"></div>';bildAlt=neu;const i=document.createElement('div');i.className='in';i.innerHTML=ty(h);c.querySelector('.in').replaceWith(i)};

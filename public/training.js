@@ -16,16 +16,16 @@ function cover(){const an=S.blocks.length&&!S.fin,p=document.createElement('span
   b.querySelectorAll('[data-r]').forEach(k=>k.onclick=()=>an&&+k.dataset.r===S.r?weiter():los(+k.dataset.r));
   b.append(knopf(an?'Continue':S.solid?'Last check again':'Start',()=>an?weiter():los(S.open)));
   if(Object.keys(S.hist).length)b.append(knopf('My points',()=>{S.scr='punkte';zeig(1)},'wide'))}
-function runde(){zurueck(NAME(S.r));const b=karte([],bsp()+S.blocks.map((bl,n)=>(n?`<h2 class="again" id="b${n}">One more time</h2>`:'')+zeilen(bl,Q,S.ans,n)).join(''));
+function runde(){zurueck(NAME(S.r));const b=karte([],bsp()+S.blocks.map((bl,n)=>(n?`<h2 class="again" id="b${n}">One more time</h2>`:'')+zeilen(bl,Q,S.ans,n,T.erkl)).join(''));
   b.querySelectorAll('[data-k]').forEach(k=>k.onclick=()=>antwort(k.dataset.k,+k.dataset.j));
   const n=S.blocks.length-1;if(S.blocks[n].every((_,i)=>S.ans[n+'-'+i]))b.append(knopf('Next',ende))}
-function antwort(k,j){const[b,i]=k.split('-').map(Number),n=S.blocks[b][i],w=paar(Q[n][3])[j];if(S.ans[k])return;S.ans[k]=w;if(w!==Q[n][3])S.err[n]=(S.err[n]||0)+1;
+function antwort(k,j){const[b,i]=k.split('-').map(Number),n=S.blocks[b][i],w=wahl(Q[n][3],Q[n][4]||'')[j];if(S.ans[k])return;S.ans[k]=w;if(w!==Q[n][3])S.err[n]=(S.err[n]||0)+1;
   const bl=S.blocks[b];let neu=0;if(b===S.blocks.length-1&&bl.every((_,x)=>S.ans[b+'-'+x])){const f=bl.filter((q,x)=>S.ans[b+'-'+x]!==Q[q][3]);if(f.length){S.blocks.push(mix(f));neu=1}}
   merk();zeig();if(neu)$('b'+(b+1)).scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function ende(){const r=S.r,n=S.blocks[0].filter((q,i)=>S.ans['0-'+i]===Q[q][3]).length;(S.hist[r]=S.hist[r]||[]).push({d:heute(),n});S.hist[r]=S.hist[r].slice(-20);
   Konto.punkte(`${T.id}-${r}-${heute()}`,n);if(n>=NEED(r)){if(r<N)S.open=Math.max(S.open,r+1);else S.solid=1}S.fin=1;S.scr='fertig';merk();zeig(1)}
 function fertig(){zurueck(pkt(Konto.summe));const r=S.r,n=S.hist[r].at(-1).n,ok=n>=NEED(r);
-  const b=karte(ok?[T.pic[r]]:[],`<h2>${ok?r<N?NAME(r)+' done!':`You did it! ${paar(Q[0][3])[0]} is solid.`:'Almost!'}</h2><p class="big">${n} of 10</p>${ok?'':`<p>You need ${NEED(r)} of 10. One more round!</p>`}`);
+  const b=karte(ok?[T.pic[r]]:[],`<h2>${ok?r<N?NAME(r)+' done!':`You did it! ${T.erkl?T.titel:paar(Q[0][3])[0]} is solid.`:'Almost!'}</h2><p class="big">${n} of 10</p>${ok?'':`<p>You need ${NEED(r)} of 10. One more round!</p>`}`);
   b.append(ok?r<N?knopf(NAME(r+1),()=>los(r+1)):knopf('Last check again',()=>los(N)):knopf('Again',()=>los(r)))}
 function punkte(){zurueck();const schwer=Object.keys(S.err).map(Number).filter(n=>Q[n]).sort((a,b)=>S.err[b]-S.err[a]);
   karte([],`<h2>My points</h2><ul class="plain">${Object.keys(S.hist).map(r=>`<li>${NAME(+r)}: ${S.hist[r].map(h=>h.n+' of 10').join(', ')}</li>`).join('')}</ul>${schwer.length?`<h2 class="again">Difficult sentences</h2><ul class="plain">${schwer.map(n=>`<li>${Q[n][0]}${Q[n][1]} <b>${Q[n][3]}</b> ${Q[n][2]} (wrong: ${S.err[n]}×)</li>`).join('')}</ul>`:''}`)}
